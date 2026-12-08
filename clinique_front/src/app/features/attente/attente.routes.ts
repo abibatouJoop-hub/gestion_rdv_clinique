@@ -4,7 +4,6 @@ export default [
   {
     path: '',
     title: "Liste d'attente · Teranga RDV",
-    data: { titre: "Liste d'attente" },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./attente').then((m) => m.AttenteComponent),
   },
 ] satisfies Routes;

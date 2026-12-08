@@ -1,0 +1,63 @@
+<header class="page-entete">
+  <div>
+    <h1>Liste d’attente</h1>
+    <p class="page-sous-titre">Patients en attente d’un créneau complet. Promotion automatique à l’annulation.</p>
+  </div>
+  <a routerLink="/rendez-vous/nouveau" class="bouton bouton-primaire">Inscrire un patient</a>
+</header>
+
+<p class="encart encart-info information">
+  Quand un rendez-vous est annulé, le patient en position 1 est confirmé et notifié (s’il n’est ni bloqué ni au
+  quota ; sinon, le suivant).
+</p>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement de la liste d’attente…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucun patient en liste d’attente." icone="horloge" />
+      </div>
+    } @else {
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">Inscriptions en liste d’attente</caption>
+          <thead>
+            <tr>
+              <th scope="col">Position</th>
+              <th scope="col">Patient</th>
+              <th scope="col">Créneau</th>
+              <th scope="col">Médecin</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of lignes(); track ligne.attente.id) {
+              <tr>
+                <td>{{ ligne.attente.position }}</td>
+                <td>{{ ligne.patient }}</td>
+                <td>{{ ligne.creneau }}</td>
+                <td>{{ ligne.medecin }}</td>
+                <td>
+                  <button type="button" class="bouton-lien danger" [attr.aria-label]="'Retirer ' + ligne.patient + ' de la liste d’attente'"
+                    (click)="aRetirer.set(ligne)">Retirer</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+}
+
+@if (aRetirer()) {
+  <app-confirm-dialog titre="Retirer de la liste d’attente ?" [message]="messageRetrait()" libelleConfirmer="Oui, retirer"
+    libelleAbandonner="Garder" [enCours]="retraitEnCours()" (confirmation)="confirmerRetrait()"
+    (abandon)="aRetirer.set(null)" />
+}

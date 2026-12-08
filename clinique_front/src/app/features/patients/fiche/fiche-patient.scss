@@ -1,0 +1,41 @@
+.sections {
+  display: grid;
+  gap: var(--espace-5);
+
+  h3 {
+    margin-bottom: var(--espace-2);
+  }
+
+  p {
+    line-height: 1.9;
+  }
+}
+
+.ligne-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin-top: var(--espace-3);
+}
+
+.liste {
+  display: grid;
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-2);
+  }
+}

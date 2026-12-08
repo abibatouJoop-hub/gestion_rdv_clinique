@@ -1,0 +1,55 @@
+<app-modale [titre]="titre()" variante="lateral" (fermeture)="fermeture.emit()">
+  @switch (etat()) {
+    @case ('chargement') {
+      <app-chargement message="Chargement de la fiche…" />
+    }
+    @case ('erreur') {
+      <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+    }
+    @default {
+      @if (patient(); as p) {
+        <div class="sections">
+          <section aria-labelledby="fiche-coordonnees">
+            <h3 id="fiche-coordonnees">Coordonnées</h3>
+            <p>{{ p.email }}</p>
+            <p>{{ p.telephone || 'Téléphone non renseigné' }}</p>
+            @if (badges(); as b) {
+              <p class="ligne-badges">Pénalités : <app-badge-statut [badge]="b.penalites" /> <app-badge-statut [badge]="b.etat" /></p>
+            }
+            <div class="actions">
+              <a class="bouton bouton-primaire" routerLink="/rendez-vous/nouveau" [queryParams]="{ patientId: p.id }">
+                Nouveau rendez-vous
+              </a>
+              <button type="button" class="bouton bouton-secondaire" (click)="modification.emit(p)">Modifier</button>
+            </div>
+          </section>
+
+          <section aria-labelledby="fiche-historique">
+            <h3 id="fiche-historique">Historique</h3>
+            <ul class="liste">
+              @for (ligne of historique(); track ligne.id) {
+                <li [title]="ligne.medecin">
+                  <span>{{ ligne.quand }} {{ ligne.ou }}</span>
+                  <app-badge-statut [badge]="ligne.badge" />
+                </li>
+              } @empty {
+                <li class="texte-secondaire">Aucun rendez-vous.</li>
+              }
+            </ul>
+          </section>
+
+          <section aria-labelledby="fiche-notifications">
+            <h3 id="fiche-notifications">Notifications reçues</h3>
+            <ul class="liste">
+              @for (n of notifications(); track n.id) {
+                <li [title]="n.message">{{ n.texte }}</li>
+              } @empty {
+                <li class="texte-secondaire">Aucune notification.</li>
+              }
+            </ul>
+          </section>
+        </div>
+      }
+    }
+  }
+</app-modale>

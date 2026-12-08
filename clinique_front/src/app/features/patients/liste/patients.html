@@ -1,0 +1,73 @@
+<header class="page-entete">
+  <div>
+    <h1>Patients</h1>
+    <p class="page-sous-titre">Dossiers et suivi des pénalités.</p>
+  </div>
+  <button type="button" class="bouton bouton-primaire" (click)="ouvrirCreation()">Nouveau patient</button>
+</header>
+
+<div class="carte recherche">
+  <app-champ-recherche placeholder="Nom, prénom ou e-mail" (recherche)="rechercher($event)" />
+</div>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement des patients…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide [message]="recherche() ? 'Aucun patient ne correspond à « ' + recherche() + ' ».' : 'Aucun patient enregistré.'"
+          icone="patients" />
+      </div>
+    } @else {
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">Patients</caption>
+          <thead>
+            <tr>
+              <th scope="col">Patient</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Téléphone</th>
+              <th scope="col">Pénalités</th>
+              <th scope="col">État</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of lignes(); track ligne.patient.id) {
+              <tr>
+                <td>{{ ligne.nom }}</td>
+                <td>{{ ligne.patient.email }}</td>
+                <td>{{ ligne.patient.telephone }}</td>
+                <td><app-badge-statut [badge]="ligne.penalites" /></td>
+                <td><app-badge-statut [badge]="ligne.etat" /></td>
+                <td>
+                  <div class="actions-ligne">
+                    <button type="button" class="bouton-lien" [attr.aria-label]="'Fiche de ' + ligne.nom"
+                      (click)="ouvrirFiche(ligne.patient.id)">Fiche</button>
+                    <button type="button" class="bouton-lien" [attr.aria-label]="'Modifier ' + ligne.nom"
+                      (click)="modifier(ligne.patient)">Modifier</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+    }
+  }
+}
+
+@if (ficheId(); as id) {
+  <app-fiche-patient [patientId]="id" (fermeture)="fermerFiche()" (modification)="modifier($event)" />
+}
+
+@if (formulaireOuvert()) {
+  <app-formulaire-patient [patient]="enEdition()" [enCours]="enregistrementEnCours()" [erreur]="erreurFormulaire()"
+    (enregistrement)="enregistrer($event)" (abandon)="fermerFormulaire()" />
+}
