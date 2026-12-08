@@ -1,10 +1,10 @@
-<app-modale [titre]="titre()" roleAria="alertdialog" (fermeture)="abandon.emit()">
-  <p class="message">{{ message() }}</p>
+<app-modale [titre]="titre()" roleAria="alertdialog" [idDescription]="idMessage" (fermeture)="abandon.emit()">
+  <p class="message" [id]="idMessage">{{ message() }}</p>
   <div class="actions">
     <button type="button" class="bouton bouton-primaire" [disabled]="enCours()" (click)="confirmation.emit()">
       {{ enCours() ? 'Patientez…' : libelleConfirmer() }}
     </button>
-    <button type="button" class="bouton bouton-secondaire" [disabled]="enCours()" (click)="abandon.emit()">
+    <button type="button" class="bouton bouton-secondaire" data-focus-initial [disabled]="enCours()" (click)="abandon.emit()">
       {{ libelleAbandonner() }}
     </button>
   </div>

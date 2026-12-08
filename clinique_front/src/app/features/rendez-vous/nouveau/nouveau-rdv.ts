@@ -178,7 +178,12 @@ export class NouveauRdvComponent implements OnInit {
       .lister({ patientId: patient.id, statut: 'CONFIRME' }, { page: 0, size: 100 })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (page) => this.rdvAVenir.set(page.content.filter((r) => compteDansQuota(r, this.horloge())).length),
+        // Si un autre patient a été choisi entre-temps, cette réponse ne le concerne plus.
+        next: (page) => {
+          if (this.patient()?.id === patient.id) {
+            this.rdvAVenir.set(page.content.filter((r) => compteDansQuota(r, this.horloge())).length);
+          }
+        },
         error: () => this.rdvAVenir.set(null),
       });
   }

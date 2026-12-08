@@ -1,6 +1,6 @@
 <div class="fond" (click)="fermeture.emit()" aria-hidden="true"></div>
 <div class="fenetre" [class.lateral]="variante() === 'lateral'" [attr.role]="roleAria()" aria-modal="true"
-  [attr.aria-labelledby]="idTitre" tabindex="-1">
+  [attr.aria-labelledby]="idTitre" [attr.aria-describedby]="idDescription()" tabindex="-1">
   <header class="entete">
     <div>
       <h2 [id]="idTitre">{{ titre() }}</h2>

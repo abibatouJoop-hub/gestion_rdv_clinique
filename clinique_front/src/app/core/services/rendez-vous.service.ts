@@ -27,13 +27,18 @@ export class RendezVousService {
     });
   }
 
-  /** Charge d'un coup jusqu'à 1000 rendez-vous triés par date, pour un filtrage local. */
+  /**
+   * Charge d'un coup, pour un filtrage local, les 1000 rendez-vous les plus récents
+   * (les plus lointains dans le futur compris), rendus du plus ancien au plus récent.
+   * Le tri décroissant côté back garantit qu'au-delà de 1000, c'est l'historique ancien
+   * qui est écarté, jamais les rendez-vous du jour ou à venir.
+   */
   listerTous(filtres: FiltresRendezVous = {}): Observable<RendezVous[]> {
     return this.lister(filtres, {
       page: 0,
       size: TAILLE_CHARGEMENT_COMPLET,
-      sort: 'debut,asc',
-    }).pipe(map((page) => page.content));
+      sort: 'debut,desc',
+    }).pipe(map((page) => [...page.content].sort((a, b) => a.debut.localeCompare(b.debut))));
   }
 
   trouver(id: number): Observable<RendezVous> {

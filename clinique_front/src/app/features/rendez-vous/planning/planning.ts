@@ -109,7 +109,7 @@ export class PlanningComponent {
     const penalite = annulationTardive(rdv, this.horloge())
       ? `Annulation à moins de 24 h : ${PENALITE_ANNULATION_TARDIVE} point de pénalité pour le patient.`
       : 'Annulation à plus de 24 h : aucune pénalité.';
-    return `${qui} ${penalite} Le premier patient de la liste d’attente sera confirmé automatiquement.`;
+    return `${qui} ${penalite} Si des patients attendent ce créneau, le premier sera confirmé automatiquement.`;
   });
 
   constructor() {
@@ -140,6 +140,11 @@ export class PlanningComponent {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (page) => {
+          // Page vidée par une annulation (filtre « Confirmés ») : on revient à la précédente.
+          if (page.content.length === 0 && numero > 0) {
+            this.charger(numero - 1);
+            return;
+          }
           this.rendezVous.set(page.content);
           this.meta.set(page.page);
           this.etat.set('pret');

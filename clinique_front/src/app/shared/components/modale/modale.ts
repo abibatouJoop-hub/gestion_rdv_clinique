@@ -33,6 +33,8 @@ export class ModaleComponent implements AfterViewInit, OnDestroy {
   readonly variante = input<'centre' | 'lateral'>('centre');
   /** Rôle ARIA : `alertdialog` pour une confirmation. */
   readonly roleAria = input<'dialog' | 'alertdialog'>('dialog');
+  /** Identifiant du texte qui décrit la fenêtre (message d'une confirmation). */
+  readonly idDescription = input<string | null>(null);
   readonly fermeture = output<void>();
 
   protected readonly idTitre = `modale-titre-${++compteur}`;
@@ -40,9 +42,11 @@ export class ModaleComponent implements AfterViewInit, OnDestroy {
   private readonly focusInitial = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
   ngAfterViewInit(): void {
+    // Un élément marqué `data-focus-initial` (l'action sans risque d'une confirmation) passe en premier.
     const contenu = this.hote.nativeElement.querySelector('.contenu');
-    const premier = contenu?.querySelector<HTMLElement>(FOCUSABLES);
-    (premier ?? this.hote.nativeElement.querySelector<HTMLElement>('.fenetre'))?.focus();
+    const cible =
+      contenu?.querySelector<HTMLElement>('[data-focus-initial]') ?? contenu?.querySelector<HTMLElement>(FOCUSABLES);
+    (cible ?? this.hote.nativeElement.querySelector<HTMLElement>('.fenetre'))?.focus();
   }
 
   ngOnDestroy(): void {
@@ -65,10 +69,15 @@ export class ModaleComponent implements AfterViewInit, OnDestroy {
     }
     const premier = elements[0]!;
     const dernier = elements[elements.length - 1]!;
-    if (evenement.shiftKey && document.activeElement === premier) {
+    const actif = document.activeElement;
+    // Focus hors des éléments atteignables (fenêtre elle-même, page derrière) : on le ramène dedans.
+    if (!(actif instanceof HTMLElement) || !elements.includes(actif)) {
+      evenement.preventDefault();
+      (evenement.shiftKey ? dernier : premier).focus();
+    } else if (evenement.shiftKey && actif === premier) {
       evenement.preventDefault();
       dernier.focus();
-    } else if (!evenement.shiftKey && document.activeElement === dernier) {
+    } else if (!evenement.shiftKey && actif === dernier) {
       evenement.preventDefault();
       premier.focus();
     }

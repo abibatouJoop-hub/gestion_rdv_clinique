@@ -71,7 +71,17 @@ describe('Composants partagés', () => {
     await fixture.whenStable();
     const fenetre = element.querySelector('[role=alertdialog]')!;
     expect(fenetre.getAttribute('aria-modal')).toBe('true');
-    expect(document.activeElement?.textContent?.trim()).toBe('Oui, annuler');
+    // Le focus part sur l'action sans risque, et le message décrit la fenêtre.
+    expect(document.activeElement?.textContent?.trim()).not.toBe('Oui, annuler');
+    expect(document.activeElement?.classList.contains('bouton-secondaire')).toBe(true);
+    const description = document.getElementById(fenetre.getAttribute('aria-describedby')!);
+    expect(description?.classList.contains('message')).toBe(true);
+
+    // Tab depuis le dernier bouton revient au premier élément de la fenêtre (piège à focus).
+    const focusables = [...fenetre.querySelectorAll<HTMLElement>('button')];
+    focusables.at(-1)!.focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    expect(document.activeElement).toBe(focusables[0]);
     element.querySelector<HTMLButtonElement>('.bouton-primaire')!.click();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(hote.evenements).toEqual(['confirme', 'abandon']);

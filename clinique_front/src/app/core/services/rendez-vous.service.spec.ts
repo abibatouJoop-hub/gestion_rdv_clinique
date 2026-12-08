@@ -38,14 +38,15 @@ describe('RendezVousService', () => {
     expect(http.expectOne('/api/rendez-vous').request.params.keys()).toEqual([]);
   });
 
-  it('charge tous les rendez-vous en une page triée par date', async () => {
+  it('charge les 1000 rendez-vous les plus récents, rendus du plus ancien au plus récent', async () => {
     const resultat = firstValueFrom(service.listerTous({ statut: 'CONFIRME' }));
     const req = http.expectOne((r) => r.url === '/api/rendez-vous');
     expect(req.request.params.get('size')).toBe('1000');
-    expect(req.request.params.get('sort')).toBe('debut,asc');
+    expect(req.request.params.get('sort')).toBe('debut,desc');
     expect(req.request.params.get('statut')).toBe('CONFIRME');
-    req.flush({ content: [RDV], page: { size: 1000, number: 0, totalElements: 1, totalPages: 1 } });
-    expect(await resultat).toEqual([RDV]);
+    const recent = { ...RDV, id: 2, debut: '2026-11-20T09:00:00' };
+    req.flush({ content: [recent, RDV], page: { size: 1000, number: 0, totalElements: 2, totalPages: 1 } });
+    expect(await resultat).toEqual([RDV, recent]);
   });
 
   it('prend un rendez-vous et inscrit en liste d’attente', () => {

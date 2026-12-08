@@ -90,9 +90,9 @@ describe('DashboardComponent', () => {
     await fixture.whenStable();
     expect(lignes().map((l) => l.querySelector('.titre')?.textContent?.trim())).toEqual([
       '08:30 · Aminata Diallo',
-      '11:00 · Cheikh Mbaye',
-      '09:30 · Rokhaya Faye',
       '09:00 · Cheikh Mbaye',
+      '09:30 · Rokhaya Faye',
+      '11:00 · Cheikh Mbaye',
     ]);
     const boutons = lignes().map((l) => [...l.querySelectorAll('button')].map((b) => b.textContent?.trim()));
     expect(boutons).toEqual([['Présent', 'Marquer absent'], [], [], []]);

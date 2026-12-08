@@ -104,7 +104,7 @@ describe('PlanningComponent', () => {
     expect(dialogue.textContent).toContain('Annuler ce rendez-vous ?');
     expect(dialogue.textContent).toContain('Aminata Diallo, mar. 17 nov. · 08:00.');
     expect(dialogue.textContent).toContain('moins de 24 h : 1 point de pénalité');
-    expect(dialogue.textContent).toContain('liste d’attente sera confirmé automatiquement');
+    expect(dialogue.textContent).toContain('le premier sera confirmé automatiquement');
 
     dialogue.querySelector<HTMLButtonElement>('.bouton-primaire')!.click();
     http.expectOne({ method: 'POST', url: '/api/rendez-vous/3/annulation' }).flush(rdv(3, '2026-11-17T08:00:00', 'ANNULE', 1, 3));
@@ -120,5 +120,24 @@ describe('PlanningComponent', () => {
     lignes()[3]!.querySelector<HTMLButtonElement>('button')!.click();
     await fixture.whenStable();
     expect(element.querySelector('[role=alertdialog]')?.textContent).toContain('aucune pénalité');
+  });
+
+  it('revient à la page précédente quand la dernière ligne d’une page disparaît', async () => {
+    requeteRdv().flush(page(RDVS));
+    await fixture.whenStable();
+    // Filtre « Confirmés » : pagination serveur, deux pages.
+    [...element.querySelectorAll<HTMLButtonElement>('.pastille')].find((b) => b.textContent?.trim() === 'Confirmés')!.click();
+    requeteRdv().flush({ content: RDVS.slice(0, 10), page: { size: 10, number: 0, totalElements: 11, totalPages: 2 } });
+    await fixture.whenStable();
+    element.querySelector<HTMLButtonElement>('[aria-label="Page 2"]')!.click();
+    // La seule ligne de la page 2 a disparu entre-temps (annulée) : le back renvoie une page vide.
+    const page2 = requeteRdv();
+    expect(page2.request.params.get('page')).toBe('1');
+    page2.flush({ content: [], page: { size: 10, number: 1, totalElements: 10, totalPages: 1 } });
+    const page1 = requeteRdv();
+    expect(page1.request.params.get('page')).toBe('0');
+    page1.flush({ content: RDVS, page: { size: 10, number: 0, totalElements: 5, totalPages: 1 } });
+    await fixture.whenStable();
+    expect(lignes().length).toBe(5);
   });
 });

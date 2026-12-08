@@ -136,9 +136,10 @@ Principes suivis :
 Le front contourne aujourd'hui ces limites côté client ; les traiter dans l'API allégerait les échanges.
 
 1. **Filtres sur `GET /api/rendez-vous`** : seuls `patientId` et `statut` existent. Le planning,
-   l'agenda, le tableau de bord et « Voir le patient » d'un créneau chargent jusqu'à 1000
-   rendez-vous pour filtrer par médecin, par date ou par créneau. Ajouter `medecinId`, `du`/`au`
-   et `creneauId`.
+   l'agenda, le tableau de bord et « Voir le patient » d'un créneau chargent les 1000 rendez-vous
+   les plus récents (tri décroissant, pour ne jamais perdre ceux du jour ou à venir) et filtrent
+   par médecin, par date ou par créneau à l'écran ; l'historique plus ancien n'y apparaît donc pas.
+   Ajouter `medecinId`, `du`/`au` et `creneauId`.
 2. **Noms dans les DTO** : rendez-vous et liste d'attente ne renvoient que des identifiants.
    Ajouter `patientNom` et `medecinNom` (comme `CreneauDto.medecinNom`) éviterait le cache de
    référentiel et, pour un médecin (qui ne peut pas lister les patients), un appel par patient.
