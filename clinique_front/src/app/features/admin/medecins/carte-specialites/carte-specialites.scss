@@ -1,0 +1,30 @@
+.specialites {
+  display: grid;
+  gap: var(--espace-4);
+  padding: var(--espace-5);
+}
+
+.liste {
+  display: grid;
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-3);
+    padding-bottom: var(--espace-2);
+    border-bottom: 1px solid var(--bordure);
+  }
+}
+
+.nom {
+  font-weight: 500;
+}
+
+.ajout {
+  display: grid;
+  gap: var(--espace-3);
+}

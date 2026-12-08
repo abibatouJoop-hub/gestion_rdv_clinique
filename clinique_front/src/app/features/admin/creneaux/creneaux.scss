@@ -1,0 +1,13 @@
+.filtres {
+  margin-bottom: var(--espace-5);
+  padding: var(--espace-5);
+}
+
+.boutons-filtres {
+  display: flex;
+  gap: var(--espace-2);
+
+  .bouton {
+    min-height: var(--champ-hauteur);
+  }
+}

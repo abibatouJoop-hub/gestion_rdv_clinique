@@ -4,7 +4,12 @@
       <div class="contenu">
         <app-badge-statut [badge]="ligne.type" />
         <p class="message">{{ ligne.message }}</p>
-        <p class="anciennete">{{ ligne.anciennete }}</p>
+        <p class="anciennete">
+          @if (ligne.destinataire) {
+            {{ ligne.destinataire }} ·
+          }
+          {{ ligne.anciennete }}
+        </p>
       </div>
       <div class="etat">
         <app-badge-statut [badge]="ligne.lecture" />

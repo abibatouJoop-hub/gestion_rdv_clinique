@@ -1,0 +1,29 @@
+<section class="carte specialites" aria-labelledby="specialites-titre">
+  <h2 id="specialites-titre" class="carte-titre">Spécialités</h2>
+  @if (lignes().length === 0) {
+    <p class="texte-secondaire">Aucune spécialité enregistrée.</p>
+  } @else {
+    <ul class="liste">
+      @for (ligne of lignes(); track ligne.id) {
+        <li><span class="nom">{{ ligne.nom }}</span> <span class="texte-secondaire texte-petit">{{ ligne.effectif }}</span></li>
+      }
+    </ul>
+  }
+  <form class="ajout" [formGroup]="formulaire" (ngSubmit)="ajouter()" novalidate>
+    <div class="champ">
+      <label class="champ-libelle" for="specialite-nom">Nouvelle spécialité</label>
+      <input id="specialite-nom" class="champ-saisie" formControlName="nom" autocomplete="off" placeholder="Ex. Neurologie"
+        [attr.aria-invalid]="afficherErreurSaisie() || erreur() !== null" aria-describedby="specialite-nom-erreur" />
+      @if (afficherErreurSaisie()) {
+        <span id="specialite-nom-erreur" class="champ-erreur">
+          {{ nom.hasError('maxlength') ? '100 caractères au maximum.' : 'Le nom est obligatoire.' }}
+        </span>
+      } @else if (erreur(); as message) {
+        <span id="specialite-nom-erreur" class="champ-erreur" role="alert">{{ message }}</span>
+      }
+    </div>
+    <button type="submit" class="bouton bouton-secondaire" [disabled]="enCours()">
+      {{ enCours() ? 'Ajout…' : 'Ajouter' }}
+    </button>
+  </form>
+</section>

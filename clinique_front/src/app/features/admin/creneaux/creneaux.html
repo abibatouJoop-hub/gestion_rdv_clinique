@@ -1,0 +1,108 @@
+<header class="page-entete">
+  <div>
+    <h1>Créneaux</h1>
+    <p class="page-sous-titre">Plages de consultation proposées à la réservation.</p>
+  </div>
+  <button type="button" class="bouton bouton-primaire" (click)="ouvrir('nouveau')">Nouveau créneau</button>
+</header>
+
+<form class="carte filtres" [formGroup]="formulaire" (ngSubmit)="appliquerFiltres()">
+  <div class="champ">
+    <label class="champ-libelle" for="creneaux-medecin">Médecin</label>
+    <select id="creneaux-medecin" class="champ-saisie" formControlName="medecinId">
+      <option [ngValue]="null">Tous</option>
+      @for (m of medecins(); track m.id) {
+        <option [ngValue]="m.id">Dr {{ m.prenom }} {{ m.nom }}</option>
+      }
+    </select>
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="creneaux-date">Date</label>
+    <input id="creneaux-date" class="champ-saisie" type="date" formControlName="date" />
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="creneaux-etat">État</label>
+    <select id="creneaux-etat" class="champ-saisie" formControlName="etat">
+      <option value="tous">Tous</option>
+      <option value="libre">Libres</option>
+      <option value="reserve">Réservés</option>
+    </select>
+  </div>
+  <div class="boutons-filtres">
+    <button type="submit" class="bouton bouton-primaire">Filtrer</button>
+    <button type="button" class="bouton bouton-secondaire" (click)="reinitialiser()">Effacer</button>
+  </div>
+</form>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement des créneaux…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucun créneau ne correspond à ces critères." icone="horloge" />
+      </div>
+    } @else {
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">Créneaux</caption>
+          <thead>
+            <tr>
+              <th scope="col">Jour</th>
+              <th scope="col">Horaire</th>
+              <th scope="col">Médecin</th>
+              <th scope="col">État</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of lignes(); track ligne.creneau.id) {
+              <tr>
+                <td>{{ ligne.jour }}</td>
+                <td>{{ ligne.horaire }}</td>
+                <td>{{ ligne.creneau.medecinNom }}</td>
+                <td><app-badge-statut [badge]="ligne.badge" /></td>
+                <td>
+                  <div class="actions-ligne">
+                    @if (ligne.modifiable) {
+                      <button type="button" class="bouton-lien" [attr.aria-label]="'Modifier le créneau ' + ligne.jour + ' ' + ligne.horaire"
+                        (click)="ouvrir(ligne.creneau)">Modifier</button>
+                      <button type="button" class="bouton-lien danger"
+                        [attr.aria-label]="'Supprimer le créneau ' + ligne.jour + ' ' + ligne.horaire"
+                        (click)="aSupprimer.set(ligne.creneau)">Supprimer</button>
+                    } @else if (!ligne.creneau.libre) {
+                      <button type="button" class="bouton-lien" [disabled]="idEnCours() === ligne.creneau.id"
+                        [attr.aria-label]="'Voir le patient du créneau ' + ligne.jour + ' ' + ligne.horaire"
+                        (click)="voirPatient(ligne.creneau)">
+                        {{ idEnCours() === ligne.creneau.id ? 'Recherche…' : 'Voir le patient' }}
+                      </button>
+                    } @else {
+                      <span class="texte-secondaire"><span aria-hidden="true">—</span><span class="sr-only">Créneau passé, aucune action</span></span>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+    }
+  }
+}
+
+@if (enEdition() !== null) {
+  <app-formulaire-creneau [creneau]="creneauEdite()" [medecins]="medecins()" [medecinParDefaut]="medecinFiltre()"
+    [enCours]="enregistrementEnCours()" [erreur]="erreurFormulaire()" (enregistrement)="enregistrer($event)"
+    (abandon)="enEdition.set(null)" />
+}
+
+@if (aSupprimer()) {
+  <app-confirm-dialog titre="Supprimer ce créneau ?" [message]="messageSuppression()" libelleConfirmer="Oui, supprimer"
+    libelleAbandonner="Garder" [enCours]="suppressionEnCours()" (confirmation)="confirmerSuppression()"
+    (abandon)="aSupprimer.set(null)" />
+}

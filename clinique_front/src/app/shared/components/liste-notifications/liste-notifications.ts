@@ -6,6 +6,8 @@ export interface LigneNotification {
   id: number;
   type: Badge;
   message: string;
+  /** « Patient : Aminata Diallo » (journal du secrétariat). */
+  destinataire?: string;
   /** « Il y a 2 h » */
   anciennete: string;
   lecture: Badge;

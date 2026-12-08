@@ -6,20 +6,17 @@ export default [
   {
     path: 'medecins',
     title: 'Médecins et spécialités · Teranga RDV',
-    data: { titre: 'Médecins et spécialités' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./medecins/medecins').then((m) => m.MedecinsComponent),
   },
   {
     path: 'creneaux',
     title: 'Créneaux · Teranga RDV',
-    data: { titre: 'Créneaux' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./creneaux/creneaux').then((m) => m.CreneauxComponent),
   },
   {
     path: 'notifications',
     title: 'Notifications envoyées · Teranga RDV',
-    data: { titre: 'Notifications envoyées' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./notifications/notifications').then((m) => m.NotificationsComponent),
   },
   {
     path: 'comptes',

@@ -1,0 +1,93 @@
+<header class="page-entete">
+  <div>
+    <h1>Médecins et spécialités</h1>
+    <p class="page-sous-titre">Annuaire des médecins, disponibilités et spécialités de la clinique.</p>
+  </div>
+  <button type="button" class="bouton bouton-primaire" (click)="ouvrir('nouveau')">Nouveau médecin</button>
+</header>
+
+<form class="carte filtres" [formGroup]="formulaire" (ngSubmit)="appliquerFiltres()">
+  <div class="champ">
+    <label class="champ-libelle" for="medecins-nom">Nom</label>
+    <input id="medecins-nom" class="champ-saisie" type="search" formControlName="nom" placeholder="Nom du médecin" />
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="medecins-specialite">Spécialité</label>
+    <select id="medecins-specialite" class="champ-saisie" formControlName="specialiteId">
+      <option [ngValue]="null">Toutes</option>
+      @for (s of specialites(); track s.id) {
+        <option [ngValue]="s.id">{{ s.nom }}</option>
+      }
+    </select>
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="medecins-date">Consulte le</label>
+    <input id="medecins-date" class="champ-saisie" type="date" formControlName="date" />
+  </div>
+  <label class="case">
+    <input type="checkbox" formControlName="disponible" />
+    Créneau libre seulement
+  </label>
+  <div class="boutons-filtres">
+    <button type="submit" class="bouton bouton-primaire">Filtrer</button>
+    <button type="button" class="bouton bouton-secondaire" (click)="reinitialiser()">Effacer</button>
+  </div>
+</form>
+
+<div class="disposition">
+  <div>
+    @switch (etat()) {
+      @case ('chargement') {
+        <app-chargement message="Chargement des médecins…" />
+      }
+      @case ('erreur') {
+        <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+      }
+      @default {
+        @if (lignes().length === 0) {
+          <div class="carte">
+            <app-etat-vide message="Aucun médecin ne correspond à ces critères." icone="medecin" />
+          </div>
+        } @else {
+          <div class="tableau-conteneur">
+            <table class="tableau">
+              <caption class="sr-only">Médecins</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Médecin</th>
+                  <th scope="col">Spécialité</th>
+                  <th scope="col">Disponibilité</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ligne of lignes(); track ligne.medecin.id) {
+                  <tr>
+                    <td>{{ ligne.nom }}</td>
+                    <td>{{ ligne.medecin.specialiteNom }}</td>
+                    <td><app-badge-statut [badge]="ligne.disponibilite" /></td>
+                    <td>
+                      <div class="actions-ligne">
+                        <button type="button" class="bouton-lien" [attr.aria-label]="'Modifier ' + ligne.nom"
+                          (click)="ouvrir(ligne.medecin)">Modifier</button>
+                        <a class="bouton-lien" routerLink="/admin/creneaux" [queryParams]="{ medecinId: ligne.medecin.id }"
+                          [attr.aria-label]="'Créneaux de ' + ligne.nom">Créneaux</a>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+        }
+      }
+    }
+  </div>
+  <app-carte-specialites />
+</div>
+
+@if (enEdition() !== null) {
+  <app-formulaire-medecin [medecin]="medecinEdite()" [specialites]="specialites()" [enCours]="enregistrementEnCours()"
+    [erreur]="erreurFormulaire()" (enregistrement)="enregistrer($event)" (abandon)="enEdition.set(null)" />
+}

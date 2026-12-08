@@ -1,0 +1,55 @@
+<app-modale [titre]="creneau() ? 'Modifier le créneau' : 'Nouveau créneau'"
+  sousTitre="Un créneau ne peut pas chevaucher un autre créneau du même médecin." (fermeture)="abandon.emit()">
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+    @if (erreur(); as message) {
+      <p class="encart encart-erreur" role="alert">{{ message }}</p>
+    }
+    <div class="formulaire-grille">
+      <div class="champ">
+        <label class="champ-libelle" for="creneau-medecin">Médecin</label>
+        <select id="creneau-medecin" class="champ-saisie" formControlName="medecinId"
+          [attr.aria-invalid]="afficherErreur('medecinId')" aria-describedby="creneau-medecin-erreur">
+          <option [ngValue]="null" disabled>Choisir un médecin</option>
+          @for (m of medecins(); track m.id) {
+            <option [ngValue]="m.id">Dr {{ m.prenom }} {{ m.nom }} · {{ m.specialiteNom }}</option>
+          }
+        </select>
+        @if (afficherErreur('medecinId')) {
+          <span id="creneau-medecin-erreur" class="champ-erreur">Le médecin est obligatoire.</span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="creneau-jour">Jour</label>
+        <input id="creneau-jour" class="champ-saisie" type="date" formControlName="jour" [min]="aujourdHui"
+          [attr.aria-invalid]="afficherErreur('jour')" aria-describedby="creneau-jour-erreur" />
+        @if (afficherErreur('jour')) {
+          <span id="creneau-jour-erreur" class="champ-erreur">Le jour est obligatoire.</span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="creneau-debut">Début</label>
+        <input id="creneau-debut" class="champ-saisie" type="time" formControlName="debut"
+          [attr.aria-invalid]="afficherErreur('debut')" aria-describedby="creneau-debut-erreur" />
+        @if (afficherErreur('debut')) {
+          <span id="creneau-debut-erreur" class="champ-erreur">L’heure de début est obligatoire.</span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="creneau-fin">Fin</label>
+        <input id="creneau-fin" class="champ-saisie" type="time" formControlName="fin"
+          [attr.aria-invalid]="afficherErreur('fin') || afficherErreurHoraire()" aria-describedby="creneau-fin-erreur" />
+        @if (afficherErreur('fin')) {
+          <span id="creneau-fin-erreur" class="champ-erreur">L’heure de fin est obligatoire.</span>
+        } @else if (afficherErreurHoraire()) {
+          <span id="creneau-fin-erreur" class="champ-erreur">La fin doit être après le début.</span>
+        }
+      </div>
+    </div>
+    <div class="formulaire-actions">
+      <button type="button" class="bouton bouton-secondaire" (click)="abandon.emit()">Annuler</button>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="enCours()">
+        {{ enCours() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</app-modale>

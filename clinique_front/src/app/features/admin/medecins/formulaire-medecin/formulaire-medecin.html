@@ -1,0 +1,48 @@
+<app-modale [titre]="medecin() ? 'Modifier le médecin' : 'Nouveau médecin'" (fermeture)="abandon.emit()">
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+    @if (erreur(); as message) {
+      <p class="encart encart-erreur" role="alert">{{ message }}</p>
+    }
+    <div class="formulaire-grille">
+      <div class="champ">
+        <label class="champ-libelle" for="medecin-prenom">Prénom</label>
+        <input id="medecin-prenom" class="champ-saisie" formControlName="prenom" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('prenom')" aria-describedby="medecin-prenom-erreur" />
+        @if (afficherErreur('prenom')) {
+          <span id="medecin-prenom-erreur" class="champ-erreur">
+            {{ aErreur('prenom', 'required') ? 'Le prénom est obligatoire.' : '100 caractères au maximum.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="medecin-nom">Nom</label>
+        <input id="medecin-nom" class="champ-saisie" formControlName="nom" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('nom')" aria-describedby="medecin-nom-erreur" />
+        @if (afficherErreur('nom')) {
+          <span id="medecin-nom-erreur" class="champ-erreur">
+            {{ aErreur('nom', 'required') ? 'Le nom est obligatoire.' : '100 caractères au maximum.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="medecin-specialite">Spécialité</label>
+        <select id="medecin-specialite" class="champ-saisie" formControlName="specialiteId"
+          [attr.aria-invalid]="afficherErreur('specialiteId')" aria-describedby="medecin-specialite-erreur">
+          <option [ngValue]="null" disabled>Choisir une spécialité</option>
+          @for (s of specialites(); track s.id) {
+            <option [ngValue]="s.id">{{ s.nom }}</option>
+          }
+        </select>
+        @if (afficherErreur('specialiteId')) {
+          <span id="medecin-specialite-erreur" class="champ-erreur">La spécialité est obligatoire.</span>
+        }
+      </div>
+    </div>
+    <div class="formulaire-actions">
+      <button type="button" class="bouton bouton-secondaire" (click)="abandon.emit()">Annuler</button>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="enCours()">
+        {{ enCours() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</app-modale>

@@ -1,0 +1,45 @@
+.filtres {
+  margin-bottom: var(--espace-5);
+  padding: var(--espace-5);
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--champ-hauteur);
+  font-size: var(--taille-s);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--couleur-primaire);
+  }
+}
+
+.boutons-filtres {
+  display: flex;
+  gap: var(--espace-2);
+
+  .bouton {
+    min-height: var(--champ-hauteur);
+  }
+}
+
+.disposition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: var(--espace-5);
+}
+
+a.bouton-lien {
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .disposition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

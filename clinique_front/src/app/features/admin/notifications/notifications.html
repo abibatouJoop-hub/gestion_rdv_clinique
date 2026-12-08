@@ -1,0 +1,57 @@
+<header class="page-entete">
+  <div>
+    <h1>Notifications envoyées</h1>
+    <p class="page-sous-titre">Confirmations, annulations et rappels adressés aux patients et aux médecins.</p>
+  </div>
+  <button type="button" class="bouton bouton-primaire" [disabled]="rappelsEnCours()" (click)="envoyerRappels()">
+    {{ rappelsEnCours() ? 'Envoi…' : 'Envoyer les rappels J-1' }}
+  </button>
+</header>
+
+<form class="carte filtres" [formGroup]="formulaire" (ngSubmit)="appliquerFiltres()">
+  <div class="champ">
+    <label class="champ-libelle" for="notifications-patient">Patient</label>
+    <select id="notifications-patient" class="champ-saisie" formControlName="patientId">
+      <option [ngValue]="null">Tous les destinataires</option>
+      @for (p of patients(); track p.id) {
+        <option [ngValue]="p.id">{{ p.prenom }} {{ p.nom }}</option>
+      }
+    </select>
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="notifications-type">Type</label>
+    <select id="notifications-type" class="champ-saisie" formControlName="type">
+      <option [ngValue]="null">Tous</option>
+      @for (t of types; track t.valeur) {
+        <option [ngValue]="t.valeur">{{ t.libelle }}</option>
+      }
+    </select>
+  </div>
+  <div class="boutons-filtres">
+    <button type="submit" class="bouton bouton-primaire">Filtrer</button>
+  </div>
+</form>
+
+<div class="pastilles filtres-lecture" role="group" aria-label="Filtrer par lecture">
+  <button type="button" class="pastille" [attr.aria-pressed]="!filtres().nonLues" (click)="filtrerLecture(false)">Toutes</button>
+  <button type="button" class="pastille" [attr.aria-pressed]="!!filtres().nonLues" (click)="filtrerLecture(true)">Non lues</button>
+</div>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement des notifications…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucune notification ne correspond à ces critères." icone="cloche" />
+      </div>
+    } @else {
+      <app-liste-notifications [lignes]="lignes()" />
+      <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+    }
+  }
+}
