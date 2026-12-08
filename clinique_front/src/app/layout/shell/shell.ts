@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Observable, filter, forkJoin, map } from 'rxjs';
@@ -26,6 +37,8 @@ export class ShellComponent {
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly contenu = viewChild.required<ElementRef<HTMLElement>>('contenu');
 
   /** Barre latérale dépliée (petits écrans seulement). */
   protected readonly menuOuvert = signal(false);
@@ -57,16 +70,35 @@ export class ShellComponent {
   constructor() {
     this.router.events
       .pipe(
-        filter((e) => e instanceof NavigationEnd),
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.menuOuvert.set(false));
+      .subscribe((e) => {
+        this.menuOuvert.set(false);
+        this.annoncerPage(e.urlAfterRedirects);
+      });
     this.chargerReferentiel();
   }
 
   protected quitter(): void {
     this.auth.deconnexion();
     void this.router.navigateByUrl('/connexion');
+  }
+
+  private cheminPrecedent: string | null = null;
+
+  /**
+   * Après un changement de page (pas un simple changement de paramètres, qui ouvre une fiche
+   * ou un formulaire), le focus va au contenu : un lecteur d'écran lit la nouvelle page.
+   */
+  private annoncerPage(url: string): void {
+    const chemin = url.split(/[?#]/)[0] ?? url;
+    const premiere = this.cheminPrecedent === null;
+    const changement = chemin !== this.cheminPrecedent;
+    this.cheminPrecedent = chemin;
+    if (!premiere && changement) {
+      afterNextRender(() => this.contenu().nativeElement.focus(), { injector: this.injector });
+    }
   }
 
   /** Un médecin ne peut pas lister les patients : ils seront chargés un par un au besoin. */

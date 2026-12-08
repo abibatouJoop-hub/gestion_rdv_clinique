@@ -1,0 +1,80 @@
+<header class="page-entete">
+  <div>
+    <h1>Comptes</h1>
+    <p class="page-sous-titre">Accès du personnel : administrateurs, secrétaires et médecins.</p>
+  </div>
+  <button type="button" class="bouton bouton-primaire" (click)="ouvrirCreation()">Nouveau compte</button>
+</header>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement des comptes…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucun compte." icone="comptes" />
+      </div>
+    } @else {
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">Comptes du personnel</caption>
+          <thead>
+            <tr>
+              <th scope="col">E-mail</th>
+              <th scope="col">Rôle</th>
+              <th scope="col">Médecin lié</th>
+              <th scope="col">État</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of lignes(); track ligne.compte.id) {
+              <tr>
+                <td>
+                  {{ ligne.compte.email }}
+                  @if (ligne.estMoi) {
+                    <span class="texte-secondaire texte-petit">(vous)</span>
+                  }
+                </td>
+                <td>{{ ligne.role }}</td>
+                <td>{{ ligne.medecin }}</td>
+                <td><app-badge-statut [badge]="ligne.etat" /></td>
+                <td>
+                  <div class="actions-ligne">
+                    @if (ligne.estMoi) {
+                      <span class="texte-secondaire"><span aria-hidden="true">—</span><span class="sr-only">Votre compte</span></span>
+                    } @else if (ligne.compte.actif) {
+                      <button type="button" class="bouton-lien danger" [disabled]="idEnCours() === ligne.compte.id"
+                        [attr.aria-label]="'Désactiver le compte ' + ligne.compte.email"
+                        (click)="aDesactiver.set(ligne.compte)">Désactiver</button>
+                    } @else {
+                      <button type="button" class="bouton-lien" [disabled]="idEnCours() === ligne.compte.id"
+                        [attr.aria-label]="'Réactiver le compte ' + ligne.compte.email"
+                        (click)="reactiver(ligne.compte)">Réactiver</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+    }
+  }
+}
+
+@if (formulaireOuvert()) {
+  <app-formulaire-compte [medecins]="medecins()" [enCours]="creationEnCours()" [erreur]="erreurFormulaire()"
+    (enregistrement)="creer($event)" (abandon)="formulaireOuvert.set(false)" />
+}
+
+@if (aDesactiver()) {
+  <app-confirm-dialog titre="Désactiver ce compte ?" [message]="messageDesactivation()" libelleConfirmer="Oui, désactiver"
+    libelleAbandonner="Garder actif" [enCours]="idEnCours() !== null" (confirmation)="confirmerDesactivation()"
+    (abandon)="aDesactiver.set(null)" />
+}

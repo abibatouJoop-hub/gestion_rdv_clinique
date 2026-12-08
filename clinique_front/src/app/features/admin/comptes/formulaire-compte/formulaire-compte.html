@@ -1,0 +1,69 @@
+<app-modale titre="Nouveau compte" sousTitre="Communiquez le mot de passe initial à la personne de vive voix, jamais par écrit."
+  (fermeture)="abandon.emit()">
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+    @if (erreur(); as message) {
+      <p class="encart encart-erreur" role="alert">{{ message }}</p>
+    }
+    <div class="formulaire-grille">
+      <div class="champ">
+        <label class="champ-libelle" for="compte-email">Adresse e-mail</label>
+        <input id="compte-email" class="champ-saisie" type="email" formControlName="email" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('email')" aria-describedby="compte-email-erreur" />
+        @if (afficherErreur('email')) {
+          <span id="compte-email-erreur" class="champ-erreur">
+            {{ aErreur('email', 'required') ? 'L’adresse e-mail est obligatoire.' : 'Saisissez une adresse e-mail valide.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="compte-role">Rôle</label>
+        <select id="compte-role" class="champ-saisie" formControlName="role">
+          @for (r of roles; track r.valeur) {
+            <option [value]="r.valeur">{{ r.libelle }}</option>
+          }
+        </select>
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="compte-mot-de-passe">Mot de passe initial</label>
+        <input id="compte-mot-de-passe" class="champ-saisie" type="password" formControlName="motDePasse"
+          autocomplete="new-password" [attr.aria-invalid]="afficherErreur('motDePasse')"
+          aria-describedby="compte-mot-de-passe-aide" />
+        <span id="compte-mot-de-passe-aide" [class]="afficherErreur('motDePasse') ? 'champ-erreur' : 'texte-secondaire texte-petit'">
+          {{ aErreur('motDePasse', 'required') && afficherErreur('motDePasse') ? 'Le mot de passe est obligatoire.' : 'Entre 8 et 72 caractères.' }}
+        </span>
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="compte-confirmation">Confirmer le mot de passe</label>
+        <input id="compte-confirmation" class="champ-saisie" type="password" formControlName="confirmation"
+          autocomplete="new-password" [attr.aria-invalid]="afficherErreur('confirmation') || afficherErreurConfirmation()"
+          aria-describedby="compte-confirmation-erreur" />
+        @if (afficherErreur('confirmation')) {
+          <span id="compte-confirmation-erreur" class="champ-erreur">Confirmez le mot de passe.</span>
+        } @else if (afficherErreurConfirmation()) {
+          <span id="compte-confirmation-erreur" class="champ-erreur">Les deux mots de passe sont différents.</span>
+        }
+      </div>
+      @if (roleMedecin()) {
+        <div class="champ">
+          <label class="champ-libelle" for="compte-medecin">Médecin lié</label>
+          <select id="compte-medecin" class="champ-saisie" formControlName="medecinId"
+            [attr.aria-invalid]="afficherErreur('medecinId')" aria-describedby="compte-medecin-erreur">
+            <option [ngValue]="null" disabled>Choisir un médecin</option>
+            @for (m of medecins(); track m.id) {
+              <option [ngValue]="m.id">Dr {{ m.prenom }} {{ m.nom }} · {{ m.specialiteNom }}</option>
+            }
+          </select>
+          @if (afficherErreur('medecinId')) {
+            <span id="compte-medecin-erreur" class="champ-erreur">Un compte médecin doit être lié à un médecin.</span>
+          }
+        </div>
+      }
+    </div>
+    <div class="formulaire-actions">
+      <button type="button" class="bouton bouton-secondaire" (click)="abandon.emit()">Annuler</button>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="enCours()">
+        {{ enCours() ? 'Création…' : 'Créer le compte' }}
+      </button>
+    </div>
+  </form>
+</app-modale>

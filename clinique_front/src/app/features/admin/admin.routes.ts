@@ -22,7 +22,6 @@ export default [
     path: 'comptes',
     canActivate: [roleGuard('ADMIN')],
     title: 'Comptes · Teranga RDV',
-    data: { titre: 'Comptes' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./comptes/comptes').then((m) => m.ComptesComponent),
   },
 ] satisfies Routes;

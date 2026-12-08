@@ -1,11 +1,15 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Role } from '../../core/models/utilisateur.model';
 import { AuthService } from '../../core/services/auth.service';
 import { deposerSession } from '../../testing/session';
 import { ShellComponent } from './shell';
+
+@Component({ template: '<p>page</p>' })
+class PageFactice {}
 
 const PAGE_VIDE = { content: [], page: { size: 1000, number: 0, totalElements: 0, totalPages: 0 } };
 
@@ -14,12 +18,12 @@ describe('ShellComponent', () => {
   let element: HTMLElement;
   let http: HttpTestingController;
 
-  async function monter(role: Role, medecinId: number | null = null): Promise<void> {
+  async function monter(role: Role, medecinId: number | null = null, routes: { path: string; component: typeof PageFactice }[] = []): Promise<void> {
     sessionStorage.clear();
     deposerSession(role, 'jeton', medecinId);
     TestBed.configureTestingModule({
       imports: [ShellComponent],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ShellComponent);
@@ -90,5 +94,26 @@ describe('ShellComponent', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await fixture.whenStable();
     expect(bouton.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('donne le focus au contenu quand la page change, pas quand seuls les paramètres changent', async () => {
+    await monter('SECRETAIRE', null, [
+      { path: 'a', component: PageFactice },
+      { path: 'b', component: PageFactice },
+    ]);
+    const router = TestBed.inject(Router);
+    const contenu = element.querySelector<HTMLElement>('main')!;
+    await router.navigateByUrl('/a');
+    await fixture.whenStable();
+    expect(document.activeElement).not.toBe(contenu);
+
+    await router.navigateByUrl('/b');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(contenu);
+
+    contenu.blur();
+    await router.navigateByUrl('/b?fiche=3');
+    await fixture.whenStable();
+    expect(document.activeElement).not.toBe(contenu);
   });
 });

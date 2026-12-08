@@ -75,3 +75,10 @@
   --rayon-bouton: 10px;
   --duree-transition: 150ms;
 }
+
+// Mouvements réduits à la demande du système
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-transition: 0ms;
+  }
+}
