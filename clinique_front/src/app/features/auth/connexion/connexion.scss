@@ -1,0 +1,133 @@
+.connexion {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  min-height: 100vh;
+}
+
+.presentation {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espace-6);
+  padding: var(--espace-7) var(--espace-7) var(--espace-6);
+  color: var(--texte-sur-primaire);
+  background: var(--couleur-primaire-survol);
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.marque-icone {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 25%);
+}
+
+.marque-nom {
+  font-size: var(--taille-l);
+  font-weight: 700;
+}
+
+.accroche {
+  max-width: 500px;
+
+  h1 {
+    color: inherit;
+    font-size: var(--taille-xxl);
+    line-height: 1.15;
+  }
+}
+
+.accroche-texte {
+  margin-top: var(--espace-5);
+  font-size: 1.125rem;
+  color: var(--texte-sur-sombre-secondaire);
+}
+
+.atouts {
+  display: grid;
+  gap: var(--espace-4);
+  margin: var(--espace-5) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-3);
+  }
+}
+
+.coche {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--couleur-primaire-claire);
+}
+
+.pied {
+  font-size: var(--taille-s);
+  color: var(--texte-sur-sombre-secondaire);
+}
+
+.zone-formulaire {
+  display: grid;
+  place-items: center;
+  padding: var(--espace-6) var(--espace-5);
+}
+
+.carte-connexion {
+  display: grid;
+  gap: var(--espace-4);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--espace-6);
+}
+
+.bouton-connexion {
+  min-height: 52px;
+  font-size: var(--taille-m);
+}
+
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+.lien-inactif {
+  padding: 0;
+  font: inherit;
+  font-size: var(--taille-s);
+  color: var(--texte-secondaire);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: not-allowed;
+}
+
+@media (max-width: 860px) {
+  .connexion {
+    grid-template-columns: 1fr;
+  }
+
+  .presentation {
+    padding: var(--espace-5);
+  }
+
+  .accroche h1 {
+    font-size: var(--taille-xl);
+  }
+
+  .atouts,
+  .pied {
+    display: none;
+  }
+}

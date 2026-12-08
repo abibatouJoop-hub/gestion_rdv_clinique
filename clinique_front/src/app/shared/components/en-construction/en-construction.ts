@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   styleUrl: './en-construction.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EnConstruction {
+export class EnConstructionComponent {
   /** Fourni par les `data` de la route (liaison des entrées du routeur). */
   readonly titre = input('Teranga RDV');
 }

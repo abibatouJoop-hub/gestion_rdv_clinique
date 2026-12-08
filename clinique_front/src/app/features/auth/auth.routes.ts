@@ -4,7 +4,6 @@ export default [
   {
     path: '',
     title: 'Connexion · Teranga RDV',
-    data: { titre: 'Connexion' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstruction),
+    loadComponent: () => import('./connexion/connexion').then((m) => m.LoginComponent),
   },
 ] satisfies Routes;

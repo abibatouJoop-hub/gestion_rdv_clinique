@@ -1,0 +1,100 @@
+<div class="connexion">
+  <section class="presentation" aria-labelledby="titre-presentation">
+    <div class="marque">
+      <img class="marque-icone" src="assets/teranga-icone.svg" alt="" width="48" height="48" />
+      <span class="marque-nom">Teranga RDV</span>
+    </div>
+
+    <div class="accroche">
+      <h1 id="titre-presentation">Gérez les rendez-vous de la clinique.</h1>
+      <p class="accroche-texte">
+        Planifiez les consultations de vos patients, suivez les annulations et les absences, et laissez
+        les rappels partir automatiquement.
+      </p>
+      <ul class="atouts">
+        @for (atout of atouts; track atout) {
+          <li>
+            <span class="coche" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14">
+                <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            {{ atout }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <p class="pied">Projet d'examen M1 Génie Logiciel · API Spring Boot en monolithe modulaire</p>
+  </section>
+
+  <main class="zone-formulaire">
+    <form class="carte carte-connexion" [formGroup]="formulaire" (ngSubmit)="seConnecter()" novalidate>
+      <div>
+        <h2>Connexion</h2>
+        <p class="texte-secondaire texte-petit">Espace réservé au personnel de la clinique.</p>
+      </div>
+
+      @if (messageSession(); as message) {
+        <p class="encart encart-avertissement" role="status">{{ message }}</p>
+      }
+      @if (erreur(); as message) {
+        <p class="encart encart-erreur" role="alert">{{ message }}</p>
+      }
+
+      <div class="champ">
+        <label class="champ-libelle" for="connexion-email">Adresse e-mail</label>
+        <input
+          id="connexion-email"
+          class="champ-saisie"
+          type="email"
+          formControlName="email"
+          autocomplete="username"
+          placeholder="prenom.nom@mail.com"
+          [attr.aria-invalid]="afficherErreur('email')"
+          aria-describedby="connexion-email-erreur"
+        />
+        @if (afficherErreur('email')) {
+          <span id="connexion-email-erreur" class="champ-erreur">
+            @if (aErreur('email', 'required')) {
+              L’adresse e-mail est obligatoire.
+            } @else {
+              Saisissez une adresse e-mail valide.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="champ">
+        <label class="champ-libelle" for="connexion-mot-de-passe">Mot de passe</label>
+        <input
+          id="connexion-mot-de-passe"
+          class="champ-saisie"
+          type="password"
+          formControlName="motDePasse"
+          autocomplete="current-password"
+          placeholder="Votre mot de passe"
+          [attr.aria-invalid]="afficherErreur('motDePasse')"
+          aria-describedby="connexion-mot-de-passe-erreur"
+        />
+        @if (afficherErreur('motDePasse')) {
+          <span id="connexion-mot-de-passe-erreur" class="champ-erreur">Le mot de passe est obligatoire.</span>
+        }
+      </div>
+
+      <button class="bouton bouton-primaire bouton-bloc bouton-connexion" type="submit" [disabled]="enCours()">
+        {{ enCours() ? 'Connexion…' : 'Se connecter' }}
+      </button>
+
+      <div class="liens">
+        <button type="button" class="lien-inactif" aria-disabled="true" title="Bientôt disponible">
+          Mot de passe oublié ?
+        </button>
+        <button type="button" class="lien-inactif" aria-disabled="true" title="Bientôt disponible">
+          Demander un accès
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
