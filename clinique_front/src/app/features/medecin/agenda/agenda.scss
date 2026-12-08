@@ -1,0 +1,15 @@
+.sections {
+  display: grid;
+  gap: var(--espace-5);
+  max-width: 900px;
+}
+
+.jour {
+  margin: var(--espace-4) 0 var(--espace-1);
+  font-size: var(--taille-s);
+  color: var(--texte-secondaire);
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+}

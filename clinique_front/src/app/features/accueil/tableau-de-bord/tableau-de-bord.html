@@ -1,0 +1,50 @@
+<header class="page-entete">
+  <div>
+    <h1>Tableau de bord</h1>
+    <p class="page-sous-titre">Vue d’ensemble de la journée du {{ jour() }}.</p>
+  </div>
+  <a routerLink="/rendez-vous/nouveau" class="bouton bouton-primaire">Nouveau rendez-vous</a>
+</header>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement du tableau de bord…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    <section class="indicateurs" aria-label="Indicateurs du jour">
+      <app-carte-indicateur [valeur]="indicateurs().rendezVousDuJour" libelle="Rendez-vous aujourd’hui" />
+      <app-carte-indicateur [valeur]="indicateurs().creneauxLibres" libelle="Créneaux libres cette semaine" ton="bleu" />
+      <app-carte-indicateur [valeur]="indicateurs().enAttente" libelle="Patients en liste d’attente" ton="orange" />
+      <app-carte-indicateur [valeur]="indicateurs().bloques" libelle="Patients bloqués (≥ 5 pts)" ton="rouge" />
+    </section>
+
+    <div class="colonnes">
+      <section class="carte" aria-labelledby="titre-rdv-jour">
+        <h2 id="titre-rdv-jour" class="carte-titre">Rendez-vous du jour</h2>
+        @if (lignesDuJour().length === 0) {
+          <app-etat-vide message="Aucun rendez-vous aujourd’hui." icone="calendrier" />
+        } @else {
+          <app-liste-rendez-vous [lignes]="lignesDuJour()" [idEnCours]="idEnCours()"
+            (present)="pointer($event, 'present')" (absent)="pointer($event, 'absent')" />
+        }
+        <a routerLink="/rendez-vous" class="bouton bouton-secondaire ouvrir-planning">Ouvrir le planning</a>
+      </section>
+
+      <div class="colonne-droite">
+        <app-a-traiter [elements]="aTraiter()" />
+
+        <section class="carte" aria-labelledby="titre-actions">
+          <h2 id="titre-actions" class="carte-titre">Actions rapides</h2>
+          <div class="actions-rapides">
+            <a routerLink="/rendez-vous/nouveau" class="bouton bouton-primaire">Nouveau rendez-vous</a>
+            <a routerLink="/patients" [queryParams]="{ nouveau: 1 }" class="bouton bouton-secondaire">Nouveau patient</a>
+            <a routerLink="/admin/creneaux" class="bouton bouton-secondaire">Ajouter des créneaux</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  }
+}

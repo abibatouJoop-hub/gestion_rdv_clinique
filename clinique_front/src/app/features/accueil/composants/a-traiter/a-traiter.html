@@ -1,0 +1,18 @@
+<section class="carte" aria-labelledby="titre-a-traiter">
+  <h2 id="titre-a-traiter" class="carte-titre">À traiter</h2>
+  @if (elements().length === 0) {
+    <p class="texte-secondaire texte-petit">Rien à traiter pour le moment.</p>
+  } @else {
+    <ul class="elements">
+      @for (element of elements(); track element.texte) {
+        <li>
+          @if (element.lien; as lien) {
+            <a [routerLink]="lien">{{ element.texte }}</a>
+          } @else {
+            {{ element.texte }}
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

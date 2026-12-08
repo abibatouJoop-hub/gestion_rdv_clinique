@@ -1,0 +1,39 @@
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-4) var(--espace-5);
+
+  & + & {
+    border-top: 1px solid var(--bordure);
+  }
+}
+
+.contenu {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-1);
+}
+
+.anciennete {
+  font-size: var(--taille-xs);
+  color: var(--texte-secondaire);
+}
+
+.etat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--espace-2);
+}

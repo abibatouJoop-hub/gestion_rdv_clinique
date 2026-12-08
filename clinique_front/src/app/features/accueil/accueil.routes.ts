@@ -4,7 +4,6 @@ export default [
   {
     path: '',
     title: 'Tableau de bord · Teranga RDV',
-    data: { titre: 'Tableau de bord' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./tableau-de-bord/tableau-de-bord').then((m) => m.DashboardComponent),
   },
 ] satisfies Routes;

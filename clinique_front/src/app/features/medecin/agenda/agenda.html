@@ -1,0 +1,51 @@
+<header class="page-entete">
+  <div>
+    <h1>Mon agenda</h1>
+    <p class="page-sous-titre">Vos consultations du {{ jour() }} et à venir.</p>
+  </div>
+  @if (nonLues() > 0) {
+    <a routerLink="/medecin/notifications" class="bouton bouton-secondaire">
+      {{ nonLues() }} notification{{ nonLues() > 1 ? 's' : '' }} non lue{{ nonLues() > 1 ? 's' : '' }}
+    </a>
+  }
+</header>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement de votre agenda…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    <div class="sections">
+      @if (aPointer().length > 0) {
+        <section class="carte" aria-labelledby="titre-a-pointer">
+          <h2 id="titre-a-pointer" class="carte-titre">Rendez-vous passés à pointer</h2>
+          <app-liste-rendez-vous [lignes]="aPointer()" [idEnCours]="idEnCours()"
+            (present)="pointer($event, 'present')" (absent)="pointer($event, 'absent')" />
+        </section>
+      }
+
+      <section class="carte" aria-labelledby="titre-aujourdhui">
+        <h2 id="titre-aujourdhui" class="carte-titre">Aujourd’hui</h2>
+        @if (aujourdHui().length === 0) {
+          <app-etat-vide message="Aucune consultation aujourd’hui." icone="calendrier" />
+        } @else {
+          <app-liste-rendez-vous [lignes]="aujourdHui()" [idEnCours]="idEnCours()"
+            (present)="pointer($event, 'present')" (absent)="pointer($event, 'absent')" />
+        }
+      </section>
+
+      <section class="carte" aria-labelledby="titre-a-venir">
+        <h2 id="titre-a-venir" class="carte-titre">À venir</h2>
+        @for (groupe of aVenir(); track groupe.jour) {
+          <h3 class="jour">{{ groupe.jour }}</h3>
+          <app-liste-rendez-vous [lignes]="groupe.lignes" />
+        } @empty {
+          <app-etat-vide message="Aucune consultation à venir." icone="calendrier" />
+        }
+      </section>
+    </div>
+  }
+}

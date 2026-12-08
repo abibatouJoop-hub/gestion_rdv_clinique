@@ -5,13 +5,11 @@ export default [
   {
     path: 'agenda',
     title: 'Mon agenda · Teranga RDV',
-    data: { titre: 'Mon agenda' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./agenda/agenda').then((m) => m.AgendaComponent),
   },
   {
     path: 'notifications',
     title: 'Mes notifications · Teranga RDV',
-    data: { titre: 'Mes notifications' },
-    loadComponent: () => import('../../shared/components/en-construction/en-construction').then((m) => m.EnConstructionComponent),
+    loadComponent: () => import('./notifications/mes-notifications').then((m) => m.MesNotificationsComponent),
   },
 ] satisfies Routes;

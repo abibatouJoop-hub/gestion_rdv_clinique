@@ -87,6 +87,15 @@ export class ReferentielService {
     );
   }
 
+  /** Relit un patient (ses points de pénalité ont pu changer). Un échec est ignoré. */
+  rechargerPatient(id: number): Observable<void> {
+    return this.patientService.trouver(id).pipe(
+      tap((patient) => this.enregistrerPatient(patient)),
+      map(() => undefined),
+      catchError(() => of(undefined)),
+    );
+  }
+
   enregistrerPatient(patient: Patient): void {
     this.patientsParId.update((index) => ajouter(index, [patient]));
   }

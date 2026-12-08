@@ -1,0 +1,23 @@
+<ul class="liste">
+  @for (ligne of lignes(); track ligne.rdv.id) {
+    <li class="ligne">
+      <div class="infos">
+        <p class="titre">{{ ligne.titre }}</p>
+        <p class="sous-titre">{{ ligne.sousTitre }}</p>
+      </div>
+      <div class="etat">
+        <app-badge-statut [badge]="ligne.badge" />
+        @if (ligne.pointable) {
+          <button type="button" class="bouton-lien" [disabled]="idEnCours() === ligne.rdv.id"
+            [attr.aria-label]="'Présent : ' + ligne.titre" (click)="present.emit(ligne.rdv)">
+            Présent
+          </button>
+          <button type="button" class="bouton-lien danger" [disabled]="idEnCours() === ligne.rdv.id"
+            [attr.aria-label]="'Marquer absent : ' + ligne.titre" (click)="absent.emit(ligne.rdv)">
+            Marquer absent
+          </button>
+        }
+      </div>
+    </li>
+  }
+</ul>

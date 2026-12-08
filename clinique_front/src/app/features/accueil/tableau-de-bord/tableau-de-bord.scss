@@ -1,0 +1,37 @@
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-5);
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--espace-5);
+}
+
+.colonne-droite {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+.ouvrir-planning {
+  margin-top: var(--espace-4);
+}
+
+.actions-rapides {
+  display: grid;
+  gap: var(--espace-3);
+
+  .bouton {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

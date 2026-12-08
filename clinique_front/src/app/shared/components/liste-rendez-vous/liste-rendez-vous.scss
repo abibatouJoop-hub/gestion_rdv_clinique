@@ -1,0 +1,31 @@
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-4);
+  padding: var(--espace-3) 0;
+  border-top: 1px solid var(--bordure);
+}
+
+.titre {
+  font-weight: 700;
+}
+
+.sous-titre {
+  font-size: var(--taille-s);
+  color: var(--texte-secondaire);
+}
+
+.etat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+}

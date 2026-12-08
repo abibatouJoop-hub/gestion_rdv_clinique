@@ -1,0 +1,30 @@
+<header class="page-entete">
+  <div>
+    <h1>Mes notifications</h1>
+    <p class="page-sous-titre">Rendez-vous pris, annulés et rappels concernant vos consultations.</p>
+  </div>
+</header>
+
+<div class="pastilles filtres-lecture" role="group" aria-label="Filtrer les notifications">
+  <button type="button" class="pastille" [attr.aria-pressed]="!nonLuesSeulement()" (click)="filtrer(false)">Toutes</button>
+  <button type="button" class="pastille" [attr.aria-pressed]="nonLuesSeulement()" (click)="filtrer(true)">Non lues</button>
+</div>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucune notification." icone="cloche" />
+      </div>
+    } @else {
+      <app-liste-notifications [lignes]="lignes()" [marquageLecture]="true" (lue)="marquerLue($event)" />
+      <app-pagination [page]="meta()" (changementPage)="charger($event)" />
+    }
+  }
+}

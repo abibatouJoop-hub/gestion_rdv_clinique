@@ -1,0 +1,32 @@
+.indicateur {
+  height: 100%;
+  padding: var(--espace-5);
+}
+
+.valeur {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.libelle {
+  margin-top: var(--espace-1);
+  font-size: var(--taille-s);
+  color: var(--texte-secondaire);
+}
+
+.ton-primaire {
+  color: var(--couleur-primaire-survol);
+}
+
+.ton-bleu {
+  color: var(--indicateur-bleu);
+}
+
+.ton-orange {
+  color: var(--indicateur-orange);
+}
+
+.ton-rouge {
+  color: var(--indicateur-rouge);
+}
