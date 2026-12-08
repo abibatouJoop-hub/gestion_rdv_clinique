@@ -1,0 +1,71 @@
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.champ-libelle {
+  font-size: var(--taille-s);
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.champ-saisie {
+  width: 100%;
+  height: var(--champ-hauteur);
+  padding: 0 var(--espace-3);
+  font: inherit;
+  font-size: var(--taille-m);
+  color: var(--texte);
+  background: var(--fond-carte);
+  border: 1px solid var(--champ-bordure);
+  border-radius: var(--champ-rayon);
+
+  &::placeholder {
+    color: var(--texte-attenue);
+  }
+
+  &:focus-visible {
+    border-color: var(--couleur-primaire);
+  }
+
+  &:disabled {
+    background: var(--champ-fond-desactive);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: var(--danger-texte);
+  }
+}
+
+select.champ-saisie {
+  cursor: pointer;
+}
+
+.champ-erreur {
+  font-size: var(--taille-xs);
+  color: var(--danger-texte);
+}
+
+// Barre de filtres : grille adaptative avec le bouton aligné en bas
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--espace-4);
+  align-items: end;
+}
+
+.formulaire-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--espace-4);
+}
+
+.formulaire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-3);
+  margin-top: var(--espace-5);
+}

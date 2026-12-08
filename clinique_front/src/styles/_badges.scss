@@ -1,0 +1,62 @@
+// Pastilles de statut (utilisées par le composant badge-statut).
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-size: var(--taille-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  border-radius: var(--rayon-pastille);
+}
+
+.badge-succes {
+  background: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+.badge-avertissement {
+  background: var(--avertissement-fond);
+  color: var(--avertissement-texte);
+}
+
+.badge-danger {
+  background: var(--danger-fond);
+  color: var(--danger-texte);
+}
+
+.badge-info {
+  background: var(--info-fond);
+  color: var(--info-texte);
+}
+
+.badge-neutre {
+  background: var(--neutre-fond);
+  color: var(--neutre-texte);
+}
+
+// Pastilles de filtre (« Tous », « Confirmés »…)
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.pastille {
+  min-height: 36px;
+  padding: 0 var(--espace-4);
+  font: inherit;
+  font-size: var(--taille-s);
+  font-weight: 600;
+  color: var(--texte);
+  background: var(--fond-carte);
+  border: 1px solid var(--champ-bordure);
+  border-radius: var(--rayon-pastille);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--couleur-primaire);
+    border-color: var(--couleur-primaire);
+    color: var(--texte-sur-primaire);
+  }
+}

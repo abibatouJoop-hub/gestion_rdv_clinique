@@ -1,0 +1,77 @@
+// Jetons de design Teranga RDV : seule source des couleurs, rayons et tailles.
+:root {
+  // Marque
+  --couleur-primaire: #0f766e;
+  --couleur-primaire-survol: #0b5f58;
+  --couleur-primaire-pale: #e3f1ee;
+  --couleur-primaire-claire: #2a9d8f;
+  --couleur-accent: #e8b04a;
+  --couleur-accent-texte: #b7791f;
+
+  // Surfaces
+  --fond-page: #f4f7f6;
+  --fond-carte: #ffffff;
+  --fond-entete-tableau: #f4f7f6;
+  --fond-survol-ligne: #f8fbfa;
+  --bordure: #dde6e4;
+  --rayon-carte: 16px;
+  --ombre-carte: none;
+  --ombre-flottante: 0 12px 32px rgb(22 48 45 / 16%);
+
+  // Texte
+  --texte: #16302d;
+  --texte-secondaire: #4e6663;
+  --texte-attenue: #6b807d;
+  --texte-sur-primaire: #ffffff;
+  --texte-sur-sombre-secondaire: #cfe5e1;
+
+  // Champs
+  --champ-hauteur: 46px;
+  --champ-bordure: #9db3b0;
+  --champ-rayon: 10px;
+  --champ-fond-desactive: #eef2f1;
+  --focus-anneau: 0 0 0 3px rgb(15 118 110 / 30%);
+
+  // États
+  --succes-fond: #d6f3e6;
+  --succes-texte: #0b6b47;
+  --avertissement-fond: #fef0c7;
+  --avertissement-texte: #93370d;
+  --danger-fond: #fde4e2;
+  --danger-texte: #b42318;
+  --danger-bordure: #f8c6c1;
+  --danger-action: #b42318;
+  --info-fond: #dcebfb;
+  --info-texte: #1d4f91;
+  --info-bordure: #bcd6f5;
+  --neutre-fond: #e9eeed;
+  --neutre-texte: #3f524f;
+  --indicateur-bleu: #1d5ea8;
+  --indicateur-orange: #b54708;
+  --indicateur-rouge: #b42318;
+
+  // Typographie
+  --police: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --police-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --taille-xs: 0.75rem;
+  --taille-s: 0.875rem;
+  --taille-m: 1rem;
+  --taille-l: 1.25rem;
+  --taille-xl: 1.75rem;
+  --taille-xxl: 2.75rem;
+
+  // Espacements
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+  --espace-6: 32px;
+  --espace-7: 48px;
+
+  // Mise en page
+  --largeur-barre-laterale: 250px;
+  --rayon-pastille: 999px;
+  --rayon-bouton: 10px;
+  --duree-transition: 150ms;
+}

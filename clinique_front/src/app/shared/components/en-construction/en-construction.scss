@@ -1,0 +1,8 @@
+.en-construction {
+  display: grid;
+  place-items: center;
+  gap: var(--espace-3);
+  min-height: 60vh;
+  padding: var(--espace-6);
+  text-align: center;
+}

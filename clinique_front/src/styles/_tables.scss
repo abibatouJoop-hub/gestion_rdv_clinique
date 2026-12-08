@@ -1,0 +1,39 @@
+.tableau-conteneur {
+  overflow-x: auto;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--taille-s);
+
+  th {
+    padding: var(--espace-3) var(--espace-4);
+    font-size: var(--taille-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--texte-secondaire);
+    background: var(--fond-entete-tableau);
+    border-bottom: 1px solid var(--bordure);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: var(--espace-3) var(--espace-4);
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: var(--fond-survol-ligne);
+  }
+}
