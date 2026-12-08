@@ -33,14 +33,18 @@ describe('Routes de l’application', () => {
     expect(redirectionRacine('MEDECIN')).toBe('/medecin/agenda');
   });
 
-  it('protège chaque fonctionnalité sauf la connexion', () => {
-    for (const route of routes.filter((r) => r.loadChildren)) {
-      expect(route.canActivate?.length ?? 0).toBeGreaterThan(0);
+  const coquille = (): Route => routes.find((r) => r.path === '' && r.children)!;
+
+  it('place les pages connectées dans la coquille protégée', async () => {
+    expect(coquille().canActivate?.length).toBe(1);
+    expect(await coquille().loadComponent!()).toBeTruthy();
+    for (const route of coquille().children!) {
+      expect(route.canActivate?.length).toBe(1);
     }
   });
 
   it('charge chaque fonctionnalité paresseusement', async () => {
-    const paresseuses = routes.filter((r) => r.loadChildren);
+    const paresseuses = [routes.find((r) => r.path === 'connexion')!, ...coquille().children!];
     expect(paresseuses.map((r) => r.path)).toEqual([
       'connexion',
       'accueil',
@@ -59,7 +63,7 @@ describe('Routes de l’application', () => {
   });
 
   it('réserve les comptes au rôle ADMIN', async () => {
-    const admin = routes.find((r) => r.path === 'admin')!;
+    const admin = coquille().children!.find((r) => r.path === 'admin')!;
     const enfants = await routesEnfants(admin);
     expect(enfants.map((r) => r.path)).toEqual(['', 'medecins', 'creneaux', 'notifications', 'comptes']);
     expect(enfants.find((r) => r.path === 'comptes')?.canActivate?.length).toBe(1);

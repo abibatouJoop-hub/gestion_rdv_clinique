@@ -1,0 +1,13 @@
+.recherche {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espace-4);
+
+  .champ {
+    flex: 1;
+  }
+
+  .bouton {
+    min-height: var(--champ-hauteur);
+  }
+}

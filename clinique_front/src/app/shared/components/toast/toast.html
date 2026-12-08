@@ -1,0 +1,11 @@
+<div class="pile" aria-live="polite">
+  @for (toast of service.toasts(); track toast.id) {
+    <div class="toast" [class]="'toast toast-' + toast.genre" [attr.role]="toast.genre === 'erreur' ? 'alert' : 'status'">
+      <app-icone [nom]="toast.genre === 'succes' ? 'coche' : toast.genre === 'erreur' ? 'alerte' : 'info'" />
+      <p class="message">{{ toast.message }}</p>
+      <button type="button" class="fermer" aria-label="Fermer le message" (click)="service.fermer(toast.id)">
+        <app-icone nom="fermer" [taille]="16" />
+      </button>
+    </div>
+  }
+</div>

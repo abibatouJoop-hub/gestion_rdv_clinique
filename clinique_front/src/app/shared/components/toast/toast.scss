@@ -1,0 +1,52 @@
+.pile {
+  position: fixed;
+  right: var(--espace-4);
+  bottom: var(--espace-4);
+  z-index: 60;
+  display: grid;
+  gap: var(--espace-2);
+  width: min(400px, calc(100vw - 2 * var(--espace-4)));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-3);
+  padding: var(--espace-3) var(--espace-4);
+  font-size: var(--taille-s);
+  border: 1px solid transparent;
+  border-radius: var(--champ-rayon);
+  box-shadow: var(--ombre-flottante);
+}
+
+.toast-succes {
+  color: var(--succes-texte);
+  background: var(--succes-fond);
+}
+
+.toast-erreur {
+  color: var(--danger-texte);
+  background: var(--danger-fond);
+  border-color: var(--danger-bordure);
+}
+
+.toast-info {
+  color: var(--info-texte);
+  background: var(--info-fond);
+  border-color: var(--info-bordure);
+}
+
+.message {
+  flex: 1;
+}
+
+.fermer {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

@@ -1,0 +1,27 @@
+<nav class="pagination" aria-label="Pagination">
+  <p class="resume" aria-live="polite">{{ resumeAffiche() }}</p>
+  @if (page().totalPages > 1) {
+    <ul class="boutons">
+      <li>
+        <button type="button" class="numero" aria-label="Page précédente" [disabled]="page().number === 0"
+          (click)="aller(page().number - 1)">
+          <app-icone nom="precedent" [taille]="16" />
+        </button>
+      </li>
+      @for (numero of numeros(); track numero) {
+        <li>
+          <button type="button" class="numero" [attr.aria-current]="numero === page().number ? 'page' : null"
+            [attr.aria-label]="'Page ' + (numero + 1)" (click)="aller(numero)">
+            {{ numero + 1 }}
+          </button>
+        </li>
+      }
+      <li>
+        <button type="button" class="numero" aria-label="Page suivante"
+          [disabled]="page().number >= page().totalPages - 1" (click)="aller(page().number + 1)">
+          <app-icone nom="suivant" [taille]="16" />
+        </button>
+      </li>
+    </ul>
+  }
+</nav>

@@ -1,0 +1,29 @@
+.chargement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-3);
+  padding: var(--espace-6) var(--espace-4);
+  color: var(--texte-secondaire);
+}
+
+.roue {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--bordure);
+  border-top-color: var(--couleur-primaire);
+  border-radius: 50%;
+  animation: tourner 0.8s linear infinite;
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roue {
+    animation-duration: 2.4s;
+  }
+}

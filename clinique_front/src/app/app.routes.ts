@@ -13,7 +13,10 @@ function redirectionInitiale(): string {
 
 const personnel = roleGuard('ADMIN', 'SECRETAIRE');
 
-/** Routes racines : chaque fonctionnalité charge son propre fichier de routes à la demande. */
+/**
+ * Routes racines. Les pages connectées s'affichent dans la coquille (barre latérale) ;
+ * chaque fonctionnalité charge son propre fichier de routes à la demande.
+ */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: redirectionInitiale },
   {
@@ -22,34 +25,41 @@ export const routes: Routes = [
     loadChildren: () => import('./features/auth/auth.routes'),
   },
   {
-    path: 'accueil',
-    canActivate: [authGuard, personnel],
-    loadChildren: () => import('./features/accueil/accueil.routes'),
-  },
-  {
-    path: 'rendez-vous',
-    canActivate: [authGuard, personnel],
-    loadChildren: () => import('./features/rendez-vous/rendez-vous.routes'),
-  },
-  {
-    path: 'attente',
-    canActivate: [authGuard, personnel],
-    loadChildren: () => import('./features/attente/attente.routes'),
-  },
-  {
-    path: 'patients',
-    canActivate: [authGuard, personnel],
-    loadChildren: () => import('./features/patients/patients.routes'),
-  },
-  {
-    path: 'admin',
-    canActivate: [authGuard, personnel],
-    loadChildren: () => import('./features/admin/admin.routes'),
-  },
-  {
-    path: 'medecin',
-    canActivate: [authGuard, roleGuard('MEDECIN')],
-    loadChildren: () => import('./features/medecin/medecin.routes'),
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () => import('./layout/shell/shell').then((m) => m.ShellComponent),
+    children: [
+      {
+        path: 'accueil',
+        canActivate: [personnel],
+        loadChildren: () => import('./features/accueil/accueil.routes'),
+      },
+      {
+        path: 'rendez-vous',
+        canActivate: [personnel],
+        loadChildren: () => import('./features/rendez-vous/rendez-vous.routes'),
+      },
+      {
+        path: 'attente',
+        canActivate: [personnel],
+        loadChildren: () => import('./features/attente/attente.routes'),
+      },
+      {
+        path: 'patients',
+        canActivate: [personnel],
+        loadChildren: () => import('./features/patients/patients.routes'),
+      },
+      {
+        path: 'admin',
+        canActivate: [personnel],
+        loadChildren: () => import('./features/admin/admin.routes'),
+      },
+      {
+        path: 'medecin',
+        canActivate: [roleGuard('MEDECIN')],
+        loadChildren: () => import('./features/medecin/medecin.routes'),
+      },
+    ],
   },
   { path: '**', redirectTo: redirectionInitiale },
 ];

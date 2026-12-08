@@ -1,0 +1,7 @@
+<form class="recherche" role="search" (submit)="$event.preventDefault(); lancer()">
+  <div class="champ">
+    <label class="champ-libelle" [for]="id">{{ libelle() }}</label>
+    <input class="champ-saisie" type="search" [id]="id" [formControl]="controle" [placeholder]="placeholder()" />
+  </div>
+  <button type="submit" class="bouton bouton-primaire">Rechercher</button>
+</form>

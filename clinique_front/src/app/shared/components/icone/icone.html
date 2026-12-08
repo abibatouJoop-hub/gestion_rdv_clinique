@@ -1,0 +1,5 @@
+<svg [attr.width]="taille()" [attr.height]="taille()" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  @for (trace of traces(); track $index) {
+    <path [attr.d]="trace" />
+  }
+</svg>

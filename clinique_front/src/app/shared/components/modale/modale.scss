@@ -1,0 +1,59 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--espace-4);
+}
+
+.fond {
+  position: absolute;
+  inset: 0;
+  background: rgb(22 48 45 / 45%);
+}
+
+.fenetre {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 2 * var(--espace-4));
+  overflow-y: auto;
+  padding: var(--espace-5);
+  background: var(--fond-carte);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-flottante);
+
+  &.lateral {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(520px, 100%);
+    max-height: none;
+    border-radius: var(--rayon-carte) 0 0 var(--rayon-carte);
+  }
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+.fermer {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--texte-secondaire);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--fond-page);
+  }
+}

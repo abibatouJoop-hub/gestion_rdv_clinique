@@ -1,0 +1,10 @@
+.message {
+  color: var(--texte-secondaire);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin-top: var(--espace-5);
+}

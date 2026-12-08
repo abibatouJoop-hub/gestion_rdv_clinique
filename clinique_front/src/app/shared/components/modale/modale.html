@@ -1,0 +1,18 @@
+<div class="fond" (click)="fermeture.emit()" aria-hidden="true"></div>
+<div class="fenetre" [class.lateral]="variante() === 'lateral'" [attr.role]="roleAria()" aria-modal="true"
+  [attr.aria-labelledby]="idTitre" tabindex="-1">
+  <header class="entete">
+    <div>
+      <h2 [id]="idTitre">{{ titre() }}</h2>
+      @if (sousTitre(); as texte) {
+        <p class="texte-secondaire texte-petit">{{ texte }}</p>
+      }
+    </div>
+    <button type="button" class="fermer" aria-label="Fermer" (click)="fermeture.emit()">
+      <app-icone nom="fermer" />
+    </button>
+  </header>
+  <div class="contenu">
+    <ng-content />
+  </div>
+</div>
