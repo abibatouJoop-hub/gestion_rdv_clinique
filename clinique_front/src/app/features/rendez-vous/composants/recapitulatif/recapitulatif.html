@@ -1,0 +1,28 @@
+<section class="carte" aria-labelledby="titre-recapitulatif">
+  <h2 id="titre-recapitulatif" class="carte-titre">3. Récapitulatif</h2>
+  <dl class="recap">
+    <div>
+      <dt>Patient</dt>
+      <dd>{{ patient() ?? 'À choisir' }}</dd>
+    </div>
+    <div>
+      <dt>Médecin</dt>
+      <dd>{{ medecin() ?? 'À choisir' }}</dd>
+    </div>
+    <div>
+      <dt>Créneau</dt>
+      <dd>{{ creneau() ?? 'À choisir' }}</dd>
+    </div>
+  </dl>
+  <p class="note">Une notification de confirmation sera envoyée au patient.</p>
+  <div class="actions">
+    <button type="button" class="bouton bouton-primaire" [disabled]="!peutConfirmer() || enCours()"
+      (click)="confirmation.emit()">
+      Confirmer le rendez-vous
+    </button>
+    <button type="button" class="bouton bouton-secondaire" [disabled]="!peutAttendre() || enCours()"
+      (click)="attente.emit()">
+      Inscrire en liste d’attente
+    </button>
+  </div>
+</section>

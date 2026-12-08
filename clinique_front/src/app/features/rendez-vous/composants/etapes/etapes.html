@@ -1,0 +1,9 @@
+<ol class="etapes" aria-label="Étapes de la réservation">
+  @for (etape of etapes(); track etape.libelle; let i = $index) {
+    <li [class.terminee]="etape.terminee">
+      <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+      <span>{{ etape.libelle }}</span>
+      <span class="sr-only">{{ etape.terminee ? '(terminée)' : '(à compléter)' }}</span>
+    </li>
+  }
+</ol>

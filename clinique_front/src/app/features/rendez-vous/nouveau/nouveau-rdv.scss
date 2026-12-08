@@ -1,0 +1,63 @@
+.disposition {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  align-items: start;
+  gap: var(--espace-5);
+}
+
+.colonne-droite {
+  position: sticky;
+  top: var(--espace-5);
+  display: grid;
+  gap: var(--espace-4);
+}
+
+.recherche {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espace-3);
+
+  .champ {
+    flex: 1;
+  }
+
+  .bouton {
+    min-height: var(--champ-hauteur);
+  }
+}
+
+.nouveau-patient {
+  margin: var(--espace-4) 0;
+}
+
+.resultats {
+  display: grid;
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.titre-etape-2 {
+  margin-top: var(--espace-6);
+}
+
+.creneaux {
+  margin-top: var(--espace-4);
+}
+
+.aide {
+  margin-top: var(--espace-3);
+  font-size: var(--taille-xs);
+  color: var(--texte-secondaire);
+}
+
+@media (max-width: 1000px) {
+  .disposition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colonne-droite {
+    position: static;
+  }
+}

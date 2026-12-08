@@ -1,0 +1,25 @@
+.recap {
+  display: grid;
+  gap: var(--espace-3);
+  margin: 0;
+
+  dt {
+    color: var(--texte-secondaire);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.note {
+  margin: var(--espace-4) 0;
+  font-size: var(--taille-xs);
+  color: var(--texte-secondaire);
+}
+
+.actions {
+  display: grid;
+  gap: var(--espace-3);
+}

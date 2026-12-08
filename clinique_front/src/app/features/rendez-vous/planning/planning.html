@@ -1,0 +1,104 @@
+<header class="page-entete">
+  <div>
+    <h1>Planning des rendez-vous</h1>
+    <p class="page-sous-titre">Tous les rendez-vous de la clinique.</p>
+  </div>
+  <a routerLink="/rendez-vous/nouveau" class="bouton bouton-primaire">Nouveau rendez-vous</a>
+</header>
+
+<form class="carte filtres" [formGroup]="formulaire" (ngSubmit)="appliquerFiltres()">
+  <div class="champ">
+    <label class="champ-libelle" for="planning-patient">Patient</label>
+    <input id="planning-patient" class="champ-saisie" type="search" formControlName="patient" placeholder="Nom du patient" />
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="planning-medecin">Médecin</label>
+    <select id="planning-medecin" class="champ-saisie" formControlName="medecinId">
+      <option [ngValue]="null">Tous</option>
+      @for (m of medecins(); track m.id) {
+        <option [ngValue]="m.id">Dr {{ m.prenom }} {{ m.nom }}</option>
+      }
+    </select>
+  </div>
+  <div class="champ">
+    <label class="champ-libelle" for="planning-date">Date</label>
+    <input id="planning-date" class="champ-saisie" type="date" formControlName="date" />
+  </div>
+  <div class="boutons-filtres">
+    <button type="submit" class="bouton bouton-primaire">Filtrer</button>
+    <button type="button" class="bouton bouton-secondaire" (click)="reinitialiser()">Effacer</button>
+  </div>
+</form>
+
+<div class="pastilles statuts" role="group" aria-label="Filtrer par statut">
+  @for (f of filtresStatut; track f.libelle) {
+    <button type="button" class="pastille" [attr.aria-pressed]="filtres().statut === f.valeur"
+      (click)="choisirStatut(f.valeur)">{{ f.libelle }}</button>
+  }
+</div>
+
+@switch (etat()) {
+  @case ('chargement') {
+    <app-chargement message="Chargement du planning…" />
+  }
+  @case ('erreur') {
+    <app-etat-erreur [message]="erreur()" (nouvelEssai)="charger()" />
+  }
+  @default {
+    @if (lignes().length === 0) {
+      <div class="carte">
+        <app-etat-vide message="Aucun rendez-vous ne correspond à ces critères." icone="calendrier" />
+      </div>
+    } @else {
+      <div class="tableau-conteneur">
+        <table class="tableau">
+          <caption class="sr-only">Rendez-vous</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date et heure</th>
+              <th scope="col">Patient</th>
+              <th scope="col">Médecin</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of lignes(); track ligne.rdv.id) {
+              <tr>
+                <td>{{ ligne.date }}</td>
+                <td>{{ ligne.patient }}</td>
+                <td>{{ ligne.medecin }}</td>
+                <td><app-badge-statut [badge]="ligne.badge" /></td>
+                <td>
+                  <div class="actions-ligne">
+                    @if (ligne.annulable) {
+                      <button type="button" class="bouton-lien danger" [attr.aria-label]="'Annuler le rendez-vous de ' + ligne.patient"
+                        (click)="aAnnuler.set(ligne.rdv)">Annuler</button>
+                    }
+                    @if (ligne.pointable) {
+                      <button type="button" class="bouton-lien" [disabled]="idEnCours() === ligne.rdv.id"
+                        [attr.aria-label]="'Présent : ' + ligne.patient" (click)="pointer(ligne.rdv, 'present')">Présent</button>
+                      <button type="button" class="bouton-lien danger" [disabled]="idEnCours() === ligne.rdv.id"
+                        [attr.aria-label]="'Marquer absent : ' + ligne.patient" (click)="pointer(ligne.rdv, 'absent')">Marquer absent</button>
+                    }
+                    @if (!ligne.annulable && !ligne.pointable) {
+                      <a class="bouton-lien" routerLink="/patients" [queryParams]="{ fiche: ligne.rdv.patientId }"
+                        [attr.aria-label]="'Fiche patient de ' + ligne.patient">Fiche patient</a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="meta()" [resume]="resume()" (changementPage)="charger($event)" />
+    }
+  }
+}
+
+@if (aAnnuler()) {
+  <app-confirm-dialog titre="Annuler ce rendez-vous ?" [message]="messageAnnulation()" libelleConfirmer="Oui, annuler"
+    libelleAbandonner="Garder" [enCours]="annulationEnCours()" (confirmation)="confirmerAnnulation()"
+    (abandon)="aAnnuler.set(null)" />
+}

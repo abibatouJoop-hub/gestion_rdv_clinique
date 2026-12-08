@@ -1,0 +1,44 @@
+.carte-patient {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2);
+  width: 100%;
+  padding: var(--espace-3) var(--espace-4);
+  font: inherit;
+  color: var(--texte);
+  text-align: left;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--couleur-primaire);
+  }
+
+  &.selectionne {
+    background: var(--fond-survol-ligne);
+    border: 2px solid var(--couleur-primaire);
+  }
+}
+
+.identite {
+  display: grid;
+}
+
+.nom {
+  font-weight: 700;
+}
+
+.coordonnees {
+  font-size: var(--taille-s);
+  color: var(--texte-secondaire);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}

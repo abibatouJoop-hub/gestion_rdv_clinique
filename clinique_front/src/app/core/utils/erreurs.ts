@@ -47,3 +47,11 @@ export function normaliserErreur(erreur: HttpErrorResponse): ErreurApi {
 export function messageErreur(erreur: unknown): string {
   return estErreurApi(erreur) ? erreur.message : MESSAGE_INCONNU;
 }
+
+/** Message suivi des détails de validation éventuels (« Données invalides : email : … »). */
+export function messageDetaille(erreur: unknown): string {
+  if (estErreurApi(erreur) && erreur.details.length > 0) {
+    return `${erreur.message} : ${erreur.details.join(' ; ')}`;
+  }
+  return messageErreur(erreur);
+}

@@ -1,0 +1,35 @@
+.etapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-5);
+  margin: 0 0 var(--espace-5);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    font-weight: 600;
+    color: var(--texte-secondaire);
+  }
+
+  li.terminee {
+    color: var(--couleur-primaire-survol);
+  }
+}
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--taille-s);
+  color: var(--texte-sur-primaire);
+  background: var(--champ-bordure);
+  border-radius: 50%;
+
+  .terminee & {
+    background: var(--couleur-primaire);
+  }
+}

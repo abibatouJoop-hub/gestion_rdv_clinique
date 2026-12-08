@@ -1,0 +1,55 @@
+<app-modale [titre]="patient() ? 'Modifier le patient' : 'Nouveau patient'"
+  sousTitre="Les points de pénalité ne se modifient pas : ils découlent des rendez-vous." (fermeture)="abandon.emit()">
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+    @if (erreur(); as message) {
+      <p class="encart encart-erreur" role="alert">{{ message }}</p>
+    }
+    <div class="formulaire-grille">
+      <div class="champ">
+        <label class="champ-libelle" for="patient-prenom">Prénom</label>
+        <input id="patient-prenom" class="champ-saisie" formControlName="prenom" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('prenom')" aria-describedby="patient-prenom-erreur" />
+        @if (afficherErreur('prenom')) {
+          <span id="patient-prenom-erreur" class="champ-erreur">
+            {{ aErreur('prenom', 'required') ? 'Le prénom est obligatoire.' : '100 caractères au maximum.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="patient-nom">Nom</label>
+        <input id="patient-nom" class="champ-saisie" formControlName="nom" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('nom')" aria-describedby="patient-nom-erreur" />
+        @if (afficherErreur('nom')) {
+          <span id="patient-nom-erreur" class="champ-erreur">
+            {{ aErreur('nom', 'required') ? 'Le nom est obligatoire.' : '100 caractères au maximum.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="patient-email">Adresse e-mail</label>
+        <input id="patient-email" class="champ-saisie" type="email" formControlName="email" autocomplete="off"
+          [attr.aria-invalid]="afficherErreur('email')" aria-describedby="patient-email-erreur" />
+        @if (afficherErreur('email')) {
+          <span id="patient-email-erreur" class="champ-erreur">
+            {{ aErreur('email', 'required') ? 'L’adresse e-mail est obligatoire.' : 'Saisissez une adresse e-mail valide.' }}
+          </span>
+        }
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="patient-telephone">Téléphone (facultatif)</label>
+        <input id="patient-telephone" class="champ-saisie" type="tel" formControlName="telephone" autocomplete="off"
+          placeholder="77 123 45 67" [attr.aria-invalid]="afficherErreur('telephone')"
+          aria-describedby="patient-telephone-erreur" />
+        @if (afficherErreur('telephone')) {
+          <span id="patient-telephone-erreur" class="champ-erreur">Chiffres, espaces et + uniquement (30 au maximum).</span>
+        }
+      </div>
+    </div>
+    <div class="formulaire-actions">
+      <button type="button" class="bouton bouton-secondaire" (click)="abandon.emit()">Annuler</button>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="enCours()">
+        {{ enCours() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</app-modale>

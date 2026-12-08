@@ -1,0 +1,13 @@
+<button type="button" class="carte-patient" [class.selectionne]="selectionne()" [attr.aria-pressed]="selectionne()"
+  (click)="choix.emit(patient())">
+  <span class="identite">
+    <span class="nom">{{ patient().prenom }} {{ patient().nom }}</span>
+    <span class="coordonnees">{{ coordonnees() }}</span>
+  </span>
+  <span class="badges">
+    <app-badge-statut [badge]="badgePenalites()" />
+    @if (badgeQuota(); as quota) {
+      <app-badge-statut [badge]="quota" />
+    }
+  </span>
+</button>

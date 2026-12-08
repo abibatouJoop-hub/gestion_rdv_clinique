@@ -1,0 +1,31 @@
+.filtres {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr) auto;
+  align-items: end;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-5);
+  padding: var(--espace-5);
+}
+
+.boutons-filtres {
+  display: flex;
+  gap: var(--espace-2);
+
+  .bouton {
+    min-height: var(--champ-hauteur);
+  }
+}
+
+.statuts {
+  margin-bottom: var(--espace-4);
+}
+
+a.bouton-lien {
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .filtres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

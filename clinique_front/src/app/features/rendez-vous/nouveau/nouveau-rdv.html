@@ -1,0 +1,107 @@
+<header class="page-entete">
+  <div>
+    <h1>Nouveau rendez-vous</h1>
+    <p class="page-sous-titre">Réserver un créneau pour un patient.</p>
+  </div>
+</header>
+
+<app-etapes [etapes]="etapes()" />
+
+<div class="disposition">
+  <section class="carte parcours">
+    <h2 class="carte-titre">1. Patient</h2>
+    <form class="recherche" role="search" (submit)="$event.preventDefault(); rechercher()">
+      <div class="champ">
+        <label class="champ-libelle" for="rdv-recherche-patient">Rechercher un patient</label>
+        <input id="rdv-recherche-patient" class="champ-saisie" type="search" [formControl]="recherche"
+          placeholder="Nom, prénom ou e-mail" />
+      </div>
+      <button type="submit" class="bouton bouton-primaire" [disabled]="rechercheEnCours()">Rechercher</button>
+    </form>
+    <button type="button" class="bouton bouton-secondaire nouveau-patient" (click)="ouvrirFormulairePatient()">
+      + Nouveau patient
+    </button>
+
+    @if (resultats(); as liste) {
+      @if (liste.length === 0) {
+        <app-etat-vide message="Aucun patient ne correspond à cette recherche." icone="patients" />
+      } @else {
+        <ul class="resultats" aria-label="Patients trouvés">
+          @for (p of liste; track p.id) {
+            <li>
+              <app-carte-patient [patient]="p" [selectionne]="p.id === patient()?.id"
+                [rdvAVenir]="p.id === patient()?.id ? rdvAVenir() : null" (choix)="choisirPatient($event)" />
+            </li>
+          }
+        </ul>
+      }
+    }
+
+    <h2 class="carte-titre titre-etape-2">2. Médecin et créneau</h2>
+    <div class="formulaire-grille" [formGroup]="choix">
+      <div class="champ">
+        <label class="champ-libelle" for="rdv-specialite">Spécialité</label>
+        <select id="rdv-specialite" class="champ-saisie" formControlName="specialiteId">
+          <option [ngValue]="null">Toutes</option>
+          @for (s of specialites(); track s.id) {
+            <option [ngValue]="s.id">{{ s.nom }}</option>
+          }
+        </select>
+      </div>
+      <div class="champ">
+        <label class="champ-libelle" for="rdv-medecin">Médecin</label>
+        <select id="rdv-medecin" class="champ-saisie" formControlName="medecinId">
+          <option [ngValue]="null">Choisir un médecin</option>
+          @for (m of medecins(); track m.id) {
+            <option [ngValue]="m.id">Dr {{ m.prenom }} {{ m.nom }}</option>
+          }
+        </select>
+      </div>
+      <div class="champ champ-date">
+        <label class="champ-libelle" for="rdv-date">Date</label>
+        <input id="rdv-date" class="champ-saisie" type="date" formControlName="date" [min]="aujourdHui" />
+      </div>
+    </div>
+
+    <div class="creneaux">
+      @switch (etatCreneaux()) {
+        @case ('attente-choix') {
+          <p class="texte-secondaire texte-petit">Choisissez un médecin et une date pour voir les créneaux.</p>
+        }
+        @case ('chargement') {
+          <app-chargement message="Chargement des créneaux…" />
+        }
+        @case ('erreur') {
+          <p class="texte-secondaire texte-petit">Les créneaux n’ont pas pu être chargés.</p>
+        }
+        @default {
+          @if (creneaux().length === 0) {
+            <app-etat-vide message="Aucun créneau à venir ce jour-là pour ce médecin." icone="calendrier">
+              <a routerLink="/admin/creneaux" class="bouton bouton-secondaire">Ajouter des créneaux</a>
+            </app-etat-vide>
+          } @else {
+            <app-grille-creneaux [creneaux]="creneaux()" [selectionId]="creneau()?.id ?? null"
+              (choix)="choisirCreneau($event)" />
+            <p class="aide">Un créneau barré est complet : vous pouvez y inscrire le patient en liste d’attente.</p>
+          }
+        }
+      }
+    </div>
+  </section>
+
+  <div class="colonne-droite">
+    <app-recapitulatif [patient]="recap().patient" [medecin]="recap().medecin"
+      [creneau]="creneau() ? (creneau() | creneau: true) : null" [peutConfirmer]="recap().peutConfirmer"
+      [peutAttendre]="recap().peutAttendre" [enCours]="enCours()" (confirmation)="confirmer()"
+      (attente)="inscrireAttente()" />
+
+    @if (erreur(); as message) {
+      <p class="encart encart-erreur" role="alert">{{ message }}</p>
+    }
+  </div>
+</div>
+
+@if (formulairePatientOuvert()) {
+  <app-formulaire-patient [enCours]="creationPatientEnCours()" [erreur]="erreurPatient()"
+    (enregistrement)="creerPatient($event)" (abandon)="formulairePatientOuvert.set(false)" />
+}

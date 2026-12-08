@@ -1,0 +1,12 @@
+<ul class="grille" aria-label="Créneaux de la journée">
+  @for (creneau of creneaux(); track creneau.id) {
+    <li>
+      <button type="button" class="creneau" [class.complet]="!creneau.libre"
+        [attr.aria-pressed]="creneau.id === selectionId()"
+        [attr.aria-label]="(creneau.debut | heure) + (creneau.libre ? ', libre' : ', complet : liste d’attente possible')"
+        (click)="choix.emit(creneau)">
+        {{ creneau.debut | heure }}
+      </button>
+    </li>
+  }
+</ul>

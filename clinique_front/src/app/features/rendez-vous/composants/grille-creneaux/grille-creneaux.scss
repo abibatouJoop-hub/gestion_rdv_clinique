@@ -1,0 +1,38 @@
+.grille {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creneau {
+  min-width: 82px;
+  height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--couleur-primaire-survol);
+  background: var(--fond-carte);
+  border: 1px solid var(--couleur-primaire);
+  border-radius: var(--rayon-bouton);
+  cursor: pointer;
+
+  &.complet {
+    color: var(--texte-attenue);
+    text-decoration: line-through;
+    background: var(--neutre-fond);
+    border-color: var(--neutre-fond);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--texte-sur-primaire);
+    background: var(--couleur-primaire);
+    border-color: var(--couleur-primaire);
+  }
+
+  &.complet[aria-pressed='true'] {
+    background: var(--texte-secondaire);
+    border-color: var(--texte-secondaire);
+  }
+}
